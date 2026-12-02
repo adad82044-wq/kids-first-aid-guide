@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ผจญภัยดูแลตัวเอง: สิ่งแปลกปลอมเข้า หู ตา จมูก คอ</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-page: #FFFBF2;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border-soft: #E2E8F0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #FFFBF2 0%, #F0F9FF 100%);
+      color: var(--text-main);
+      font-family: 'Leelawadee UI', 'Sarabun', 'Noto Sans Thai', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 12px 28px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 22px 20px 36px;
+      }
+    }
+
+    /* Header */
+    .header-card {
+      background: var(--bg-card);
+      border: 2px solid #FDE68A;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 700px) {
+      .header-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 22px;
+      }
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .mascot-box {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FDE047, #FB923C, #F472B6);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(251, 146, 60, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    .mascot-box svg {
+      width: 48px;
+      height: 48px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 1px solid #BAE6FD;
+      margin-bottom: 4px;
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .main-title {
+        font-size: 24px;
+      }
+    }
+
+    .c-ear { color: #D97706; }
+    .c-eye { color: #0284C7; }
+    .c-nose { color: #059669; }
+    .c-throat { color: #DB2777; }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 700px) {
+      .header-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    .star-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: #FEF3C7;
+      border: 1.5px solid #FCD34D;
+    }
+
+    .star-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #B45309;
+      line-height: 1.2;
+    }
+
+    .star-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: #78350F;
+    }
+
+    .sound-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+
+    .sound-btn:hover {
+      background: #E2E8F0;
+    }
+
+    /* Tabs */
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .tab-btn.active-ear { background: #FBBF24; border-color: #D97706; color: #1E293B; box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25); }
+    .tab-btn.active-eye { background: #38BDF8; border-color: #0284C7; color: #0F172A; box-shadow: 0 4px 10px rgba(56, 189, 248, 0.25); }
+    .tab-btn.active-nose { background: #34D399; border-color: #059669; color: #064E3B; box-shadow: 0 4px 10px rgba(52, 211, 153, 0.25); }
+    .tab-btn.active-throat { background: #F472B6; border-color: #DB2777; color: #1E293B; box-shadow: 0 4px 10px rgba(244, 114, 182, 0.25); }
+    .tab-btn.active-quiz { background: #C084FC; border-color: #9333EA; color: #1E293B; box-shadow: 0 4px 10px rgba(192, 132, 252, 0.25); }
+
+    /* Cards & Layout */
+    .stage-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 22px;
+      }
+    }
+
+    .card-strong {
+      border-width: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .badge-sub {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      border: 1px solid transparent;
+    }
+
+    .badge-ear { background: #FEF3C7; color: #B45309; border-color: #FCD34D; }
+    .badge-eye { background: #E0F2FE; color: #0369A1; border-color: #7DD3FC; }
+    .badge-nose { background: #D1FAE5; color: #047857; border-color: #6EE7B7; }
+    .badge-throat { background: #FCE7F3; color: #BE185D; border-color: #F9A8D4; }
+
+    .sec-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .sec-title {
+        font-size: 23px;
+      }
+    }
+
+    .sub-heading {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Simulator Box */
+    .sim-frame {
+      border-radius: 20px;
+      padding: 12px;
+      margin: 14px 0;
+      border: 2px solid #E2E8F0;
+    }
+
+    .sim-frame-ear { background: #FFFDF7; border-color: #FCD34D; }
+    .sim-frame-eye { background: #F0F9FF; border-color: #7DD3FC; }
+    .sim-frame-nose { background: #ECFDF5; border-color: #6EE7B7; }
+    .sim-frame-throat { background: #FDF2F8; border-color: #F9A8D4; }
+
+    .sim-status-wrap {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .sim-status-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .sim-svg {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .sim-prompt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .sim-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sim-btn {
+      padding: 9px 13px;
+      border-radius: 14px;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .sim-btn:hover {
+      background: #F1F5F9;
+    }
+
+    .sim-btn.active-neutral { background: #FBBF24; border-color: #D97706; color: #1E293B; }
+    .sim-btn.active-good { background: #10B981; border-color: #047857; color: #FFFFFF; }
+    .sim-btn.active-bad, .sim-btn.active-danger { background: #EF4444; border-color: #B91C1C; color: #FFFFFF; }
+
+    /* Sub-topic Items */
+    .item-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-icon {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .symptom-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .do-card {
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .do-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #065F46;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .dont-card {
+      background: #FFF1F2;
+      border: 1.5px solid #FECDD3;
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    .dont-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #9F1239;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .card-detail {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .col-label-good {
+      font-size: 13px;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    .col-label-bad {
+      font-size: 13px;
+      font-weight: 800;
+      color: #BE123C;
+    }
+
+    .redflag-card {
+      background: #FFF1F2;
+      border: 2px solid #FDA4AF;
+      border-radius: 24px;
+      padding: 16px 18px;
+    }
+
+    .prevent-card {
+      background: #EEF2FF;
+      border: 2px solid #C7D2FE;
+      border-radius: 24px;
+      padding: 16px 18px;
+    }
+
+    .next-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .next-btn {
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(90deg, #FBBF24, #FB923C);
+      color: #1E293B;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .next-btn:hover { opacity: 0.95; }
+    .next-btn:active { transform: scale(0.98); }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border-soft);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: #38BDF8;
+      background: #F0F9FF;
+    }
+
+    .quiz-option.opt-correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+
+    .quiz-option.opt-wrong {
+      background: #FFF1F2;
+      border-color: #EF4444;
+      color: #9F1239;
+    }
+
+    .quiz-option.opt-dim {
+      opacity: 0.58;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .explain-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      border: 2px solid;
+      animation: popIn 0.25s ease-out;
+    }
+
+    .explain-good { background: #ECFDF5; border-color: #6EE7B7; }
+    .explain-warn { background: #FEF3C7; border-color: #FCD34D; }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: none;
+      background: #0EA5E9;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 20px;
+      padding: 0 8px;
+    }
+
+    /* Animations */
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    @keyframes bugCrawl {
+      0% { transform: translate(0px, 0px) rotate(0deg); }
+      25% { transform: translate(12px, -3px) rotate(8deg); }
+      50% { transform: translate(24px, 2px) rotate(-6deg); }
+      75% { transform: translate(14px, -2px) rotate(5deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+    @keyframes waterFlow {
+      0% { stroke-dashoffset: 60; opacity: 0.95; }
+      100% { stroke-dashoffset: 0; opacity: 0.45; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .anim-float { animation: floaty 3s ease-in-out infinite; }
+    .anim-wiggle { animation: wiggle 1.4s ease-in-out infinite; }
+    .anim-pulse { animation: pulseSoft 1.8s ease-in-out infinite; }
+    .anim-bug { animation: bugCrawl 2.2s ease-in-out infinite; }
+    .anim-pop { animation: popIn 0.25s ease-out; }
+    .water-stream {
+      stroke-dasharray: 12 8;
+      animation: waterFlow 0.7s linear infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-card">
+      <div class="header-left">
+        <div class="mascot-box" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="34" r="20" fill="#FFE0BD" stroke="#1E293B" stroke-width="2.5"/>
+            <path d="M14 27 C16 12, 48 12, 50 27" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
+            <rect x="27" y="13" width="10" height="8" rx="2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.8"/>
+            <path d="M32 15 V19 M30 17 H34" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="25" cy="34" r="2.6" fill="#1E293B"/>
+            <circle cx="39" cy="34" r="2.6" fill="#1E293B"/>
+            <circle cx="21" cy="39" r="3" fill="#FDA4AF" opacity="0.8"/>
+            <circle cx="43" cy="39" r="3" fill="#FDA4AF" opacity="0.8"/>
+            <path d="M27 41 Q32 46 37 41" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="pill-tag">🛡️ สื่อการสอนปฐมพยาบาลสำหรับเด็ก</div>
+          <h1 class="main-title">
+            สิ่งแปลกปลอมเข้า <span class="c-ear">หู</span> · <span class="c-eye">ตา</span> · <span class="c-nose">จมูก</span> · <span class="c-throat">คอ</span>
+          </h1>
+          <p class="subtitle">กดเลือกแต่ละอวัยวะเพื่อดูภาพอนิเมชั่นจำลอง วิธีรับมือที่ถูกต้อง และข้อห้ามที่ต้องระวัง!</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="star-box">
+          <span style="font-size:18px;" aria-hidden="true">⭐</span>
+          <div>
+            <div class="star-label">ดาวความรู้</div>
+            <div id="star-counter" class="star-value">1 / 5 ด่าน</div>
+          </div>
+        </div>
+        <button id="sound-toggle" type="button" class="sound-btn" onclick="toggleSound()">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">เสียง: เปิด</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tab-nav" aria-label="หมวดหมู่อวัยวะ">
+      <button type="button" data-tab="ear" class="tab-btn" onclick="switchTab('ear')">
+        <span>👂</span><span>1. เข้าหู</span><span id="check-ear">⭐</span>
+      </button>
+      <button type="button" data-tab="eye" class="tab-btn" onclick="switchTab('eye')">
+        <span>👀</span><span>2. เข้าตา</span><span id="check-eye">○</span>
+      </button>
+      <button type="button" data-tab="nose" class="tab-btn" onclick="switchTab('nose')">
+        <span>👃</span><span>3. เข้าจมูก</span><span id="check-nose">○</span>
+      </button>
+      <button type="button" data-tab="throat" class="tab-btn" onclick="switchTab('throat')">
+        <span>👄</span><span>4. ติดคอ</span><span id="check-throat">○</span>
+      </button>
+      <button type="button" data-tab="quiz" class="tab-btn" onclick="switchTab('quiz')">
+        <span>🎮</span><span>5. เกมทบทวน</span><span id="check-quiz">○</span>
+      </button>
+    </nav>
+
+    <main id="main-stage" class="stage-stack"></main>
+
+    <footer class="footer-note">
+      💡 สื่อการสอนเบื้องต้นสำหรับเด็กและผู้ปกครอง (แนะนำให้ผู้ใหญ่ร่วมแนะนำเด็กเล็กขณะใช้งาน) หากเกิดเหตุฉุกเฉิน หายใจไม่ออก หรือกลืนถ่านกระดุม ให้รีบโทร <strong style="color:#E11D48;">1669</strong> หรือไปโรงพยาบาลทันที
+    </footer>
+  </div>
+
+  <script>
+    let currentTab = 'ear';
+    let visited = { ear: true, eye: false, nose: false, throat: false, quiz: false };
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    let simState = {
+      ear: 'bug',
+      eye: 'idle',
+      nose: 'idle',
+      throat: 'idle'
+    };
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizSelected = null;
+    let quizCompleted = false;
+
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'good') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.33);
+        } else if (type === 'warn') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(180, now + 0.12);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'เสียง: เปิด' : 'เสียง: ปิด';
+      if (soundEnabled) playTone('pop');
+    }
+
+    function updateStars() {
+      const count = Object.values(visited).filter(Boolean).length;
+      document.getElementById('star-counter').textContent = `${count} / 5 ด่าน`;
+      ['ear', 'eye', 'nose', 'throat', 'quiz'].forEach(k => {
+        const el = document.getElementById(`check-${k}`);
+        if (el) {
+          el.textContent = visited[k] ? '⭐' : '○';
+          el.style.opacity = visited[k] ? '1' : '0.45';
+        }
+      });
+    }
+
+    const ORGAN_DATA = {
+      ear: {
+        title: '1. สิ่งแปลกปลอมเข้าหู',
+        subtitle: 'ช่องหูของเราบอบบางมาก มี "แก้วหู" อยู่ด้านใน ต้องดูแลอย่างทะนุถนอม!',
+        badgeClass: 'badge-ear',
+        numBg: '#FEF3C7', numFg: '#B45309',
+        simPrompt: 'ลองกดปุ่มด้านล่างเพื่อดูว่าเกิดอะไรขึ้นในช่องหู!',
+        simButtons: [
+          { id: 'bug', label: '🐜 แมลงเข้าหู', tone: 'neutral' },
+          { id: 'oil', label: '💧 หยอดน้ำมันอุ่น (เมื่อแมลงเข้า)', tone: 'good' },
+          { id: 'swab', label: '🥢 ใช้คัตตอนบัดแคะ', tone: 'bad' },
+          { id: 'bean_water', label: '🫘 เมล็ดถั่ว + โดนน้ำ', tone: 'bad' },
+          { id: 'battery', label: '🔋 ถ่านกระดุมเข้าหู', tone: 'danger' }
+        ],
+        commonItems: [
+          { icon: '🐜', name: 'แมลงตัวเล็ก', desc: 'มด ยุง หรือแมลงเม่าบินเข้าหูตอนนอนหรือเล่นนอกบ้าน' },
+          { icon: '🫘', name: 'เมล็ดพืช / ลูกปัด', desc: 'ถั่ว เมล็ดข้าวโพด ลูกปัด ของเล่นชิ้นจิ๋ว' },
+          { icon: '☁️', name: 'สำลีคัตตอนบัด', desc: 'หัวสำลีหลุดค้างอยู่ในรูหูเวลาปั่นหู' },
+          { icon: '🔋', name: 'ถ่านกระดุม (อันตราย!)', desc: 'ถ่านนาฬิกาหรือของเล่น กัดเนื้อเยื่อหูได้เร็วมาก' }
+        ],
+        symptoms: [
+          'รู้สึกปวดหู หรือเคืองๆ ในรูหู',
+          'ได้ยินเสียงซ่าๆ กุกกัก เหมือนมีอะไรขยับ',
+          'หูอื้อ ได้ยินเสียงเบาลงข้างเดียว',
+          'มีน้ำใสๆ หนอง หรือเลือดไหลออกจากหู'
+        ],
+        dos: [
+          { title: 'รีบบอกคุณพ่อคุณแม่หรือคุณครูทันที', detail: 'อย่ารอจนปวดมาก และอย่าแอบเอาออกเอง' },
+          { title: 'ถ้าเป็นแมลงเข้าหู (และไม่มีเลือด/หนองไหล)', detail: 'ให้ผู้ใหญ่ช่วยเอียงหูหงายขึ้น แล้วหยอดน้ำมันพืชสะอาดหรือเบบี้ออยล์อุ่นๆ เล็กน้อย เพื่อให้แมลงหยุดดิ้นและลอยออกมา จากนั้นเอียงหูเทออก' },
+          { title: 'ถ้าเป็นลูกปัดหรือของแข็งอยู่ตื้นๆ', detail: 'ลองเอียงศีรษะข้างนั้นลงด้านล่างแล้วสั่นหัวเบาๆ ถ้าไม่หลุด ให้ไปหาคุณหมอ' }
+        ],
+        donts: [
+          { title: 'ห้ามใช้คัตตอนบัด ไม้แคะหู หรือกิ๊บหนีบผมแหย่!', detail: 'จะยิ่งดันของเข้าไปลึกกว่าเดิม หรือจิ้ม "แก้วหูทะลุ" ได้!' },
+          { title: 'ห้ามหยอดน้ำถ้าเป็น "เมล็ดถั่ว/เมล็ดพืช"', detail: 'เมล็ดพืชจะดูดน้ำแล้วพองตัวบวมคับรูหู เอาออกยากขึ้นมาก!' },
+          { title: 'ห้ามหยอดน้ำ/น้ำมันถ้ามีเลือดหรือหนองไหล', detail: 'อาจแปลว่าแก้วหูทะลุอยู่ ต้องรีบไปพบแพทย์ทันที' }
+        ],
+        redFlags: [
+          'เอาสิ่งแปลกปลอมไม่ออก หรือปวดหูรุนแรง',
+          'เป็น "ถ่านกระดุม" (ต้องไปโรงพยาบาลด่วนที่สุด!)',
+          'มีเลือด น้ำเหลือง หรือหนองไหลจากหู หรือมีอาการเวียนหัว'
+        ],
+        prevention: [
+          'ไม่เอาลูกปัด เมล็ดถั่ว หรือของเล่นจิ๋วใส่เข้าไปในหูเด็ดขาด',
+          'ไม่ปั่นหูหรือแคะหูเอง ขี้หูจะหลุดออกมาเองตามธรรมชาติ',
+          'ก่อนนอนในที่เปิดไฟสว่าง กางมุ้งหรือปิดหน้าต่างกันแมลงเข้าหู'
+        ]
+      },
+      eye: {
+        title: '2. สิ่งแปลกปลอมเข้าตา',
+        subtitle: 'ดวงตามีกระจกตาที่ใสและบอบบาง ถ้าขยี้แรงๆ อาจเป็นแผลได้เลยนะ!',
+        badgeClass: 'badge-eye',
+        numBg: '#E0F2FE', numFg: '#0369A1',
+        simPrompt: 'ลองทดสอบดูว่าเมื่อฝุ่นเข้าตา เราควรทำแบบไหน!',
+        simButtons: [
+          { id: 'idle', label: '💨 ฝุ่นเข้าตา!', tone: 'neutral' },
+          { id: 'rub', label: '✊ เอามือขยี้ตาแรงๆ', tone: 'bad' },
+          { id: 'wash', label: '🚿 ล้างตา (หัวตา ➔ หางตา)', tone: 'good' },
+          { id: 'sharp', label: '📌 เศษแก้ว/ของคมปักตา', tone: 'danger' }
+        ],
+        commonItems: [
+          { icon: '💨', name: 'ฝุ่น / ทราย / ผง', desc: 'ลมพัดฝุ่น เศษดิน หรือขนตาหลุดเข้าตา' },
+          { icon: '🦟', name: 'แมลงตัวจิ๋ว', desc: 'แมลงหวี่หรือแมลงเล็กๆ บินชนตาเวลาขี่จักรยานหรือวิ่งเล่น' },
+          { icon: '🧴', name: 'ฟองสบู่ / สารเคมี', desc: 'แชมพู น้ำยาล้างจาน หรือน้ำยาทำความสะอาดกระเด็นเข้าตา' },
+          { icon: '📌', name: 'เศษแก้ว / ของแหลม', desc: 'อันตรายมาก ห้ามดึงออกเองเด็ดขาด' }
+        ],
+        symptoms: [
+          'แสบตา เคืองตา เหมือนมีอะไรขูดอยู่ในตา',
+          'น้ำตาไหลไม่หยุด ตาแดงก่ำ',
+          'ลืมตาไม่ขึ้น แพ้แสง',
+          'มองภาพมัวลงกว่าปกติ'
+        ],
+        dos: [
+          { title: 'หยุดขยี้ตา! แล้วล้างมือให้สะอาดก่อน', detail: 'มือที่สกปรกจะพาเชื้อโรคเข้าสู่ดวงตา' },
+          { title: 'กะพริบตาถี่ๆ ในน้ำสะอาด หรือใช้น้ำเกลือล้างตา', detail: 'ให้น้ำสะอาดไหลผ่านจาก "หัวตาไปหางตา" เพื่อชะล้างฝุ่นออก ไม่ให้ไหลไปอีกข้าง' },
+          { title: 'ถ้าสารเคมีกระเด็นเข้าตา', detail: 'รีบเปิดน้ำสะอาดไหลผ่านตาเบาๆ ต่อเนื่องอย่างน้อย 15 นาที แล้วรีบไปโรงพยาบาล!' }
+        ],
+        donts: [
+          { title: 'ห้ามขยี้ตาเด็ดขาด!', detail: 'เม็ดทรายหรือฝุ่นจะครูดกระจกตา ทำให้เกิดแผลถลอกและติดเชื้อได้' },
+          { title: 'ห้ามใช้กระดาษทิชชูแห้ง แหนบ หรือไม้เขี่ยบนตาดำ', detail: 'อาจจิ้มโดนกระจกตาจนบาดเจ็บรุนแรง' },
+          { title: 'ห้ามดึงวัตถุที่ปักคาตาออกเอง', detail: 'ถ้ามีของแหลมปักตา ให้ครอบด้วยถ้วยกระดาษเบาๆ (ไม่กดตา) แล้วรีบส่งโรงพยาบาล' }
+        ],
+        redFlags: [
+          'สารเคมีหรือน้ำยาอันตรายกระเด็นเข้าตา',
+          'มีเศษโลหะ แก้ว หรือของแหลมคมปักติดตา',
+          'ล้างตาแล้วไม่หายเคือง ตาแดงมาก ปวดตา หรือมองไม่ชัด'
+        ],
+        prevention: [
+          'สวมแว่นตากันลม/กันฝุ่นเวลาซ้อนมอเตอร์ไซค์หรือเล่นทราย',
+          'ไม่เล่นปาทราย กิ่งไม้ หรือของแหลมใกล้ใบหน้าเพื่อน',
+          'อยู่ห่างจากขวดน้ำยาล้างห้องน้ำ/สารเคมีของผู้ใหญ่'
+        ]
+      },
+      nose: {
+        title: '3. สิ่งแปลกปลอมเข้าจมูก',
+        subtitle: 'รูจมูกเชื่อมต่อกับลำคอและหลอดลม ถ้าเผลอสูดแรงๆ ของอาจหลุดลงคอได้!',
+        badgeClass: 'badge-nose',
+        numBg: '#D1FAE5', numFg: '#047857',
+        simPrompt: 'เกิดอะไรขึ้นถ้ายัดลูกปัดเข้าจมูก? ลองกดปุ่มด้านล่างดูสิ!',
+        simButtons: [
+          { id: 'idle', label: '🔴 ลูกปัดติดในรูจมูก', tone: 'neutral' },
+          { id: 'sniff_in', label: '😤 สูดหายใจเข้าแรงๆ', tone: 'bad' },
+          { id: 'pick', label: '🥢 ใช้นิ้ว/ไม้แคะออก', tone: 'bad' },
+          { id: 'blow_safe', label: '😮 อ้าปากหายใจ + สั่งเบาๆ', tone: 'good' },
+          { id: 'battery', label: '🔋 ถ่านกระดุม/แม่เหล็ก', tone: 'danger' }
+        ],
+        commonItems: [
+          { icon: '🔴', name: 'ลูกปัด / ดินน้ำมัน', desc: 'เด็กๆ เผลอยัดเล่นเข้าไปในรูจมูก' },
+          { icon: '🌽', name: 'เมล็ดถั่ว / ข้าวโพด', desc: 'เมล็ดพืชขนาดเล็ก ถ้าโดนความชื้นจะพองตัวแน่นขึ้น' },
+          { icon: '🧻', name: 'เศษกระดาษ / โฟม', desc: 'กระดาษทิชชู ฟองน้ำ หรือเศษยางลบ' },
+          { icon: '🔋', name: 'ถ่านกระดุม / แม่เหล็ก', desc: 'กัดกร่อนผนังกั้นจมูกเป็นรูทะลุได้ภายในไม่กี่ชั่วโมง!' }
+        ],
+        symptoms: [
+          'หายใจติดขัด คัดจมูกข้างเดียว',
+          'หายใจมีเสียงหวีดๆ เวลาลมผ่าน',
+          'มีน้ำมูกข้นหรือมีกลิ่นเหม็นไหลออกมาข้างเดียว',
+          'มีเลือดกำเดาไหลออกจากจมูกข้างนั้น'
+        ],
+        dos: [
+          { title: 'ตั้งสติ แล้ว "อ้าปากหายใจ" แทนชั่วคราว', detail: 'การหายใจทางปากช่วยไม่ให้เราสูดของเข้าไปลึกกว่าเดิม' },
+          { title: 'รีบบอกคุณพ่อคุณแม่หรือคุณครูทันที', detail: 'บอกความจริงว่าเอาอะไรใส่เข้าไป เพื่อให้คุณหมอช่วยได้ตรงจุด' },
+          { title: 'สำหรับเด็กโต (หากเห็นอยู่ตื้นๆ)', detail: 'ให้ผู้ใหญ่ช่วยปิดรูจมูกอีกข้าง แล้ว "สั่งน้ำมูกเบาๆ" ถ้าไม่ออกให้รีบไปพบแพทย์' }
+        ],
+        donts: [
+          { title: 'ห้ามสูดลมหายใจเข้าทางจมูกแรงๆ!', detail: 'แรงดูดจะดึงสิ่งแปลกปลอมเข้าไปลึก หรือหลุดลงหลอดลมจนสำลักได้' },
+          { title: 'ห้ามใช้นิ้ว คัตตอนบัด หรือปากคีบแหย่เอง', detail: 'มักดันให้ของไหลลึกลงไปติดแน่นกว่าเดิม และทำให้จมูกเลือดออก' },
+          { title: 'ห้ามล้างจมูกด้วยน้ำเกลือเอง', detail: 'น้ำอาจดันของลงคอ หรือทำให้เมล็ดพืช/โฟมพองตัวขึ้น' }
+        ],
+        redFlags: [
+          'สิ่งนั้นคือ "ถ่านกระดุม" หรือ "แม่เหล็ก" (อันตรายฉุกเฉิน ไป รพ. ทันที!)',
+          'มีเลือดออกมาก ปวดจมูก หรือหน้าบวม',
+          'เด็กเริ่มหายใจลำบาก หายใจมีเสียงดัง หรือไอสำลัก'
+        ],
+        prevention: [
+          'ไม่นำลูกปัด ยางลบ เมล็ดถั่ว หรือของชิ้นเล็กๆ แหย่จมูกเล่น',
+          'เก็บของเล่นชิ้นจิ๋วและถ่านกระดุมให้พ้นมือน้องเล็กๆ เสมอ'
+        ]
+      },
+      throat: {
+        title: '4. สิ่งแปลกปลอมติดคอ',
+        subtitle: 'แยกให้ออก! "ก้างปลาตำคอ" กับ "ของอุดหลอดลมหายใจไม่ออก" รับมือต่างกันนะ!',
+        badgeClass: 'badge-throat',
+        numBg: '#FCE7F3', numFg: '#BE185D',
+        simPrompt: 'เลือกสถานการณ์จำลองในลำคอเพื่อดูวิธีรับมือที่ถูกต้อง!',
+        simButtons: [
+          { id: 'idle', label: '🐟 ก้างปลาติดคอ', tone: 'neutral' },
+          { id: 'fish_rice', label: '🍙 กลืนข้าวปั้นตาม', tone: 'bad' },
+          { id: 'fish_stop', label: '🏥 หยุดกิน & ไปหาหมอ', tone: 'good' },
+          { id: 'choke_cough', label: '🗣️ ยังไอออก/พูดได้: ไอแรงๆ', tone: 'good' },
+          { id: 'choke_heimlich', label: '🚨 หายใจไม่ออก: โทร 1669 + รัดท้อง', tone: 'danger' }
+        ],
+        commonItems: [
+          { icon: '🐟', name: 'ก้างปลา / เศษกระดูก', desc: 'ตำอยู่ที่ต่อมทอนซิลหรือผนังคอ ทำให้เจ็บแปลบเวลากลืน' },
+          { icon: '🍡', name: 'ลูกชิ้น / เยลลี่ / ลูกอม', desc: 'อาหารทรงกลม เหนียว ลื่น อุดกั้นหลอดลมได้ง่ายมาก!' },
+          { icon: '🪙', name: 'เหรียญ / ฝาขวด / ของเล่น', desc: 'เด็กเผลออมไว้ในปากแล้วหลุดกลืนลงคอ' },
+          { icon: '🔋', name: 'ถ่านกระดุม (ฉุกเฉิน!)', desc: 'ถ้ากลืนลงหลอดอาหาร จะไหม้ทะลุหลอดอาหารได้ใน 2 ชั่วโมง!' }
+        ],
+        symptoms: [
+          'แบบไม่รุนแรง (ก้างปลา): เจ็บจี๊ดในคอเวลากลืน แต่ยังพูดและหายใจได้ปกติ',
+          'แบบฉุกเฉิน (อุดหลอดลม!): เอามือกุมคอ (Universal Choking Sign)',
+          'แบบฉุกเฉิน: พูดไม่ออก ไอไม่มีเสียง หายใจไม่ออก หน้าและปากเริ่มเขียวคล้ำ!'
+        ],
+        dos: [
+          { title: 'กรณี "ก้างปลาติดคอ" (ยังหายใจปกติ)', detail: 'หยุดเคี้ยว/หยุดกลืนอาหารทันที บ้วนอาหารในปากทิ้ง แล้วให้ผู้ใหญ่พาไปหาคุณหมอใช้เครื่องมือคีบออกอย่างปลอดภัย' },
+          { title: 'กรณี "ยังพูดได้ ยังไอมีเสียง"', detail: 'โน้มตัวไปข้างหน้าแล้วกระตุ้นให้ "ไอแรงๆ" เพื่อดันสิ่งแปลกปลอมออกมาเอง' },
+          { title: 'กรณี "หายใจไม่ออก พูดไม่ออก" (ฉุกเฉิน!)', detail: 'รีบเรียกผู้ใหญ่และโทร 1669 ทันที! สำหรับเด็กโต (>1 ขวบ) ผู้ใหญ่ต้องทำ Heimlich Maneuver (รัดกระตุกหน้าท้อง) ส่วนทารก (<1 ขวบ) ให้คว่ำตัวตบหลัง 5 ครั้งสลับหงายกดหน้าอก 5 ครั้ง (ห้ามรัดท้อง!)' }
+        ],
+        donts: [
+          { title: 'ห้ามปั้นข้าวเหนียว กล้วย หรือขนมปังก้อนใหญ่กลืนตาม!', detail: 'ความเชื่อผิดๆ! ข้าวปั้นอาจดันก้างปลาให้ปักลึกเข้าไปในหลอดอาหารหรือทำให้ติดคอหนักกว่าเดิม' },
+          { title: 'ห้ามใช้นิ้วล้วงคอแบบมืดบอด (มองไม่เห็นของ)', detail: 'นิ้วอาจไปดันลูกอมหรืออาหารให้ตกลงไปอุดหลอดลมสนิทกว่าเดิม!' },
+          { title: 'ห้ามดื่มน้ำส้มสายชูแก้ก้างติดคอ', detail: 'ไม่ช่วยละลายก้างปลา แถมกรดยังระคายเคืองเยื่อบุลำคอด้วย' }
+        ],
+        redFlags: [
+          'พูดไม่ออก ไอไม่มีเสียง หายใจไม่ออก ปากเขียว (โทร 1669 ทันที!)',
+          'กลืน "ถ่านกระดุม" หรือ "แม่เหล็ก" (รีบไปโรงพยาบาลด่วนที่สุด)',
+          'กลืนน้ำลายไม่ได้ น้ำลายไหลยืด เจ็บหน้าอก หรืออาเจียนเป็นเลือด'
+        ],
+        prevention: [
+          'นั่งกินข้าวให้เรียบร้อย ไม่วิ่งเล่น ไม่หัวเราะหรือพูดคุยตอนมีอาหารเต็มปาก',
+          'เคี้ยวอาหาร (โดยเฉพาะลูกชิ้น ไส้กรอก เยลลี่) ให้ละเอียดก่อนกลืน',
+          'ห้ามอมเหรียญ ฝาปากกา หรือชิ้นส่วนของเล่นไว้ในปากเด็ดขาด!'
+        ]
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        organ: '👂 เรื่องหู',
+        q: 'น้องต้นกล้ากำลังนอนเล่น แล้วมี "มด" ตัวเล็กๆ เดินเข้าไปในหู น้องต้นกล้าควรทำอย่างไรดี?',
+        options: [
+          'รีบเอาคัตตอนบัดมาปั่นแคะออกเองทันที',
+          'รีบบอกคุณแม่ ให้ช่วยหยอดน้ำมันพืชสะอาด/เบบี้ออยล์อุ่นเล็กน้อย หรือพาไปหาหมอ',
+          'เอาน้ำประปาเทกรอกใส่หูแรงๆ'
+        ],
+        correct: 1,
+        explain: 'เก่งมาก! ห้ามใช้คัตตอนบัดแคะเองเด็ดขาดเพราะอาจทำให้แก้วหูทะลุ ถ้าไม่มีเลือด/หนองไหล ผู้ใหญ่สามารถหยอดน้ำมันสะอาดให้แมลงลอยออกหรือพาไปพบแพทย์ได้จ้า'
+      },
+      {
+        organ: '👀 เรื่องตา',
+        q: 'ลมพัดฝุ่นทรายเข้าตาหนูนิด ทำให้แสบตามาก สิ่งแรกที่หนูนิด "ห้ามทำ" เด็ดขาดคืออะไร?',
+        options: [
+          'ห้ามขยี้ตาแรงๆ',
+          'ห้ามบอกคุณครู',
+          'ห้ามกะพริบตา'
+        ],
+        correct: 0,
+        explain: 'ถูกต้อง! ห้ามขยี้ตาเด็ดขาด เพราะเม็ดทรายจะขูดกระจกตาจนเป็นแผล ให้ล้างตาด้วยน้ำสะอาดจากหัวตาไปหางตาแทนนะ'
+      },
+      {
+        organ: '👃 เรื่องจมูก',
+        q: 'ถ้าเผลอมีลูกปัดเข้าไปติดในรูจมูก ควรหายใจแบบไหนระหว่างรอผู้ใหญ่ช่วย?',
+        options: [
+          'สูดลมหายใจเข้าทางจมูกแรงๆ เผื่อมันหลุด',
+          'กลั้นหายใจให้นานที่สุด',
+          'อ้าปากหายใจทางปากแทน แล้วรีบบอกผู้ใหญ่'
+        ],
+        correct: 2,
+        explain: 'สุดยอด! ต้องอ้าปากหายใจแทนชั่วคราว เพราะถ้าสูดเข้าทางจมูกแรงๆ ลูกปัดจะยิ่งถูกดูดเข้าไปลึกหรือหลุดลงคอได้!'
+      },
+      {
+        organ: '👄 เรื่องคอ',
+        q: 'เวลาก้างปลาติดคอ ความเชื่อใดต่อไปนี้เป็น "เรื่องผิดและอันตราย" ที่ห้ามทำ?',
+        options: [
+          'หยุดกินอาหาร แล้วให้ผู้ใหญ่พาไปหาคุณหมอ',
+          'ปั้นข้าวเหนียวหรือกล้วยก้อนใหญ่ๆ กลืนตามลงไป',
+          'บ้วนอาหารที่เหลือในปากทิ้ง'
+        ],
+        correct: 1,
+        explain: 'ใช่เลย! ห้ามกลืนข้าวปั้นตามเด็ดขาด เพราะก้อนข้าวอาจดันก้างปลาให้ปักลึกลงไปในคอหรือหลอดอาหารมากขึ้น'
+      },
+      {
+        organ: '🚨 เรื่องฉุกเฉิน',
+        q: 'ถ้าเห็นเพื่อนกุมคอ พูดไม่ออก ไอไม่มีเสียง หน้าเริ่มเขียวคล้ำ ต้องรีบทำอย่างไร?',
+        options: [
+          'เอาน้ำให้เพื่อนดื่มเยอะๆ',
+          'รอดูอาการเฉยๆ สัก 10 นาที',
+          'รีบเรียกผู้ใหญ่และโทร 1669 ทันที เพื่อปฐมพยาบาลรัดกระตุกหน้าท้องช่วยชีวิต'
+        ],
+        correct: 2,
+        explain: 'ถูกต้อง! นี่คือสัญญาณอันตราย "สิ่งแปลกปลอมอุดกั้นหลอดลม" ต้องรีบเรียกผู้ใหญ่ช่วยเหลือและโทร 1669 ทันที (ห้ามให้ดื่มน้ำตอนสำลักหายใจไม่ออก!)'
+      },
+      {
+        organ: '🔋 เรื่องความปลอดภัย',
+        q: 'สิ่งของชิ้นเล็กข้อใดที่อันตรายที่สุด หากเข้าหู จมูก หรือกลืนลงคอ ต้องรีบไปโรงพยาบาลด่วนที่สุด?',
+        options: [
+          'ถ่านกระดุม (ถ่านนาฬิกา/ของเล่น)',
+          'เศษกระดาษทิชชูชิ้นเล็ก',
+          'ขนตาหลุด'
+        ],
+        correct: 0,
+        explain: 'เก่งมาก! ถ่านกระดุมอันตรายมากเพราะปล่อยกระแสไฟฟ้าและสารเคมีกัดกร่อนเนื้อเยื่อจนทะลุได้ภายในไม่กี่ชั่วโมง ต้องรีบส่งโรงพยาบาลทันที!'
+      }
+    ];
+
+    function renderEarSVG(state) {
+      let statusBadge = { text: 'ช่องหูปกติ พร้อมรับฟังเสียง', bg: '#E0F2FE', fg: '#0369A1' };
+      let innerScene = '';
+
+      if (state === 'bug') {
+        statusBadge = { text: '🐜 มีแมลงเดินดุ๊กดิ๊กในช่องหู! รู้สึกจั๊กจี้/เสียงดัง', bg: '#FEF3C7', fg: '#B45309' };
+        innerScene = `
+          <g class="anim-bug">
+            <ellipse cx="148" cy="108" rx="10" ry="6" fill="#451A03"/>
+            <circle cx="159" cy="108" r="4.5" fill="#451A03"/>
+            <path d="M142 103 L138 97 M148 102 L148 96 M154 103 L158 97" stroke="#451A03" stroke-width="2" stroke-linecap="round"/>
+            <path d="M142 113 L138 119 M148 114 L148 120 M154 113 L158 119" stroke="#451A03" stroke-width="2" stroke-linecap="round"/>
+            <path d="M162 105 L168 101 M162 111 L168 115" stroke="#451A03" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <text x="150" y="75" font-size="13" font-weight="bold" fill="#B45309" text-anchor="middle">กุกกักๆ!</text>
+        `;
+      } else if (state === 'oil') {
+        statusBadge = { text: '✅ หยอดน้ำมันอุ่น! แมลงหยุดดิ้นและลอยออกมาอย่างปลอดภัย', bg: '#DCFCE7', fg: '#15803D' };
+        innerScene = `
+          <path d="M115 95 Q165 92 195 100 L195 118 Q165 123 115 118 Z" fill="#FDE047" opacity="0.55"/>
+          <g class="anim-float">
+            <ellipse cx="132" cy="102" rx="9" ry="5" fill="#78350F" transform="rotate(-15 132 102)"/>
+            <circle cx="141" cy="100" r="4" fill="#78350F"/>
+          </g>
+          <path d="M85 48 L108 75" stroke="#0284C7" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="114" cy="84" r="5" fill="#FACC15" class="anim-pulse"/>
+          <text x="175" y="70" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">✨ ลอยออกมาแล้ว!</text>
+        `;
+      } else if (state === 'swab') {
+        statusBadge = { text: '❌ อันตราย! คัตตอนบัดดันแมลง/ของชนแก้วหูจนทะลุได้!', bg: '#FEE2E2', fg: '#B91C1C' };
+        innerScene = `
+          <g>
+            <line x1="70" y1="108" x2="178" y2="108" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="182" cy="108" rx="10" ry="7" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+            <ellipse cx="198" cy="108" rx="8" ry="5" fill="#451A03"/>
+            <path d="M210 92 L222 86 M214 108 L228 108 M210 124 L222 130" stroke="#EF4444" stroke-width="3" stroke-linecap="round" class="anim-pulse"/>
+            <text x="165" y="75" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ โอ๊ย! แก้วหูเจ็บ!</text>
+          </g>
+        `;
+      } else if (state === 'bean_water') {
+        statusBadge = { text: '❌ ห้ามหยอดน้ำ! เมล็ดถั่วดูดน้ำแล้วพองตัวบวมคับรูหู!', bg: '#FEE2E2', fg: '#B91C1C' };
+        innerScene = `
+          <circle cx="135" cy="82" r="5" fill="#38BDF8"/>
+          <circle cx="152" cy="88" r="4" fill="#38BDF8"/>
+          <ellipse cx="165" cy="108" rx="22" ry="18" fill="#A16207" stroke="#713F12" stroke-width="2.5" class="anim-pulse"/>
+          <text x="165" y="113" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">บวม!</text>
+          <text x="165" y="68" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">พองตัวติดแน่นกว่าเดิม!</text>
+        `;
+      } else if (state === 'battery') {
+        statusBadge = { text: '🚨 ฉุกเฉิน! ถ่านกระดุมกัดกร่อนหูได้เร็ว รีบไปหาหมอทันที!', bg: '#FEE2E2', fg: '#991B1B' };
+        innerScene = `
+          <circle cx="168" cy="108" r="14" fill="#CBD5E1" stroke="#334155" stroke-width="2.5" class="anim-wiggle"/>
+          <circle cx="168" cy="108" r="9" fill="#94A3B8"/>
+          <text x="168" y="112" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">+</text>
+          <path d="M150 92 L144 85 M186 92 L192 85 M150 124 L144 131 M186 124 L192 131" stroke="#EF4444" stroke-width="3" stroke-linecap="round" class="anim-pulse"/>
+          <text x="168" y="72" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">⚡ กัดกร่อนเนื้อเยื่อ!</text>
+        `;
+      }
+
+      return `
+        <div class="sim-frame sim-frame-ear">
+          <div class="sim-status-wrap">
+            <span class="sim-status-pill" style="background:${statusBadge.bg}; color:${statusBadge.fg}">${statusBadge.text}</span>
+          </div>
+          <svg viewBox="0 0 320 200" class="sim-svg" role="img" aria-label="ภาพจำลองช่องหู">
+            <rect x="0" y="0" width="320" height="200" rx="16" fill="#FFFBEB"/>
+            <path d="M85 45 C40 42, 30 95, 50 135 C62 162, 92 165, 98 140 C102 125, 86 118, 86 105 C86 85, 108 75, 104 56 C102 48, 95 46, 85 45 Z"
+              fill="#FDBA74" stroke="#9A3412" stroke-width="3"/>
+            <path d="M72 68 C55 75, 52 108, 66 126" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M96 92 L212 92 L212 125 L96 125" fill="#FED7AA" stroke="#9A3412" stroke-width="2.5"/>
+            <ellipse cx="215" cy="108" rx="6" ry="19" fill="${state === 'swab' ? '#FCA5A5' : '#FEF08A'}" stroke="${state === 'swab' ? '#DC2626' : '#CA8A04'}" stroke-width="3"/>
+            <text x="242" y="112" font-size="12" font-weight="bold" fill="#78350F">แก้วหู</text>
+            <line x1="223" y1="108" x2="236" y2="108" stroke="#78350F" stroke-width="1.5"/>
+            <text x="150" y="148" font-size="12" font-weight="bold" fill="#9A3412" text-anchor="middle">รูหู (ช่องหู)</text>
+            ${innerScene}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderEyeSVG(state) {
+      let statusBadge = { text: '💨 มีฝุ่นผงปลิวเข้าตา เคืองตาจัง!', bg: '#E0F2FE', fg: '#0369A1' };
+      let eyeColor = '#FFFFFF';
+      let extra = `
+        <g class="anim-float">
+          <circle cx="118" cy="98" r="4" fill="#A16207"/>
+          <circle cx="128" cy="112" r="3" fill="#78350F"/>
+          <circle cx="112" cy="116" r="2.5" fill="#A16207"/>
+        </g>
+        <text x="160" y="175" font-size="13" font-weight="bold" fill="#0369A1" text-anchor="middle">ฝุ่นเกาะอยู่บนตา!</text>
+      `;
+
+      if (state === 'rub') {
+        statusBadge = { text: '❌ โอ๊ย! ขยี้ตาทำให้เม็ดฝุ่นขูดกระจกตาจนตาแดงอักเสบ!', bg: '#FEE2E2', fg: '#B91C1C' };
+        eyeColor = '#FECACA';
+        extra = `
+          <path d="M110 85 L135 110 M115 115 L140 90 M185 88 L205 112" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+          <g class="anim-wiggle">
+            <rect x="92" y="110" width="44" height="32" rx="14" fill="#FDBA74" stroke="#9A3412" stroke-width="2.5"/>
+            <text x="114" y="131" font-size="12" font-weight="bold" fill="#7C2D12" text-anchor="middle">ขยี้!</text>
+          </g>
+          <text x="160" y="175" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ กระจกตาเป็นแผลถลอก!</text>
+        `;
+      } else if (state === 'wash') {
+        statusBadge = { text: '✅ ล้างตาด้วยน้ำสะอาด (หัวตา ➔ หางตา) ฝุ่นหลุดออกหมดแล้ว!', bg: '#DCFCE7', fg: '#15803D' };
+        extra = `
+          <path d="M92 60 Q145 92 240 128" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round" class="water-stream"/>
+          <path d="M98 72 Q150 102 235 138" fill="none" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round" class="water-stream"/>
+          <text x="88" y="48" font-size="12" font-weight="bold" fill="#0284C7" text-anchor="middle">🚿 น้ำสะอาด</text>
+          <text x="160" y="175" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">✨ ล้างจากหัวตา ➔ หางตา สะอาดใส!</text>
+        `;
+      } else if (state === 'sharp') {
+        statusBadge = { text: '🚨 ห้ามดึงออกเอง! ครอบตาด้วยถ้วยกระดาษเบาๆ แล้วไป รพ. ทันที!', bg: '#FEE2E2', fg: '#991B1B' };
+        eyeColor = '#FEE2E2';
+        extra = `
+          <polygon points="155,95 170,60 176,98" fill="#94A3B8" stroke="#1E293B" stroke-width="2"/>
+          <path d="M110 135 L125 65 L195 65 L210 135 Z" fill="#FDE68A" fill-opacity="0.45" stroke="#D97706" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <text x="160" y="52" font-size="12" font-weight="bold" fill="#B45309" text-anchor="middle">ครอบแก้วกระดาษ (ห้ามกด!)</text>
+          <text x="160" y="175" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">🚨 รีบส่งโรงพยาบาลทันที!</text>
+        `;
+      }
+
+      return `
+        <div class="sim-frame sim-frame-eye">
+          <div class="sim-status-wrap">
+            <span class="sim-status-pill" style="background:${statusBadge.bg}; color:${statusBadge.fg}">${statusBadge.text}</span>
+          </div>
+          <svg viewBox="0 0 320 195" class="sim-svg" role="img" aria-label="ภาพจำลองดวงตา">
+            <rect x="0" y="0" width="320" height="195" rx="16" fill="#F0F9FF"/>
+            <path d="M85 52 Q160 32 235 55" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+            <path d="M68 100 Q160 45 252 100 Q160 155 68 100 Z" fill="${eyeColor}" stroke="#1E293B" stroke-width="3.5"/>
+            <circle cx="160" cy="100" r="32" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+            <circle cx="160" cy="100" r="15" fill="#0F172A"/>
+            <circle cx="150" cy="90" r="6" fill="#FFFFFF"/>
+            <text x="68" y="130" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">หัวตา</text>
+            <text x="252" y="130" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">หางตา</text>
+            ${extra}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderNoseSVG(state) {
+      let statusBadge = { text: '🔴 มีลูกปัดสีแดงติดอยู่ในโพรงจมูก!', bg: '#ECFDF5', fg: '#047857' };
+      let beadPos = { cx: 146, cy: 112 };
+      let extra = '';
+
+      if (state === 'sniff_in') {
+        statusBadge = { text: '❌ ห้ามสูดเข้าแรงๆ! ลูกปัดถูกดูดลึกเข้าไปใกล้ลำคอแล้ว!', bg: '#FEE2E2', fg: '#B91C1C' };
+        beadPos = { cx: 215, cy: 102 };
+        extra = `
+          <path d="M90 120 Q145 100 200 100" fill="none" stroke="#EF4444" stroke-width="3" stroke-dasharray="6 4" class="water-stream"/>
+          <text x="165" y="168" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ ลมดูดลึกเข้าไปด้านใน!</text>
+        `;
+      } else if (state === 'pick') {
+        statusBadge = { text: '❌ ห้ามแคะ/คีบเอง! อาจดันลึกเข้าไปกว่าเดิมและเลือดกำเดาไหล!', bg: '#FEE2E2', fg: '#B91C1C' };
+        beadPos = { cx: 196, cy: 106 };
+        extra = `
+          <line x1="80" y1="138" x2="178" y2="110" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="178" cy="110" r="5" fill="#F87171"/>
+          <text x="165" y="168" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ ดันลึกและเป็นแผลเลือดออก!</text>
+        `;
+      } else if (state === 'blow_safe') {
+        statusBadge = { text: '✅ อ้าปากหายใจ แล้วให้ผู้ใหญ่ช่วยสั่งน้ำมูกเบาๆ ลูกปัดหลุดออกมาแล้ว!', bg: '#DCFCE7', fg: '#15803D' };
+        beadPos = { cx: 74, cy: 146 };
+        extra = `
+          <path d="M165 110 Q120 118 88 138" fill="none" stroke="#10B981" stroke-width="3.5" stroke-dasharray="6 4"/>
+          <text x="180" y="168" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">✨ อ้าปากหายใจ + หลุดออกมาแล้ว!</text>
+        `;
+      } else if (state === 'battery') {
+        statusBadge = { text: '🚨 ฉุกเฉิน! ถ่านกระดุมในจมูกกัดกร่อนผนังจมูกเร็วมาก ไป รพ. ทันที!', bg: '#FEE2E2', fg: '#991B1B' };
+        extra = `
+          <circle cx="150" cy="110" r="14" fill="#CBD5E1" stroke="#334155" stroke-width="2.5" class="anim-wiggle"/>
+          <text x="150" y="114" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">+</text>
+          <text x="165" y="168" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">⚡ อันตรายฉุกเฉิน รีบไปโรงพยาบาล!</text>
+        `;
+      }
+
+      return `
+        <div class="sim-frame sim-frame-nose">
+          <div class="sim-status-wrap">
+            <span class="sim-status-pill" style="background:${statusBadge.bg}; color:${statusBadge.fg}">${statusBadge.text}</span>
+          </div>
+          <svg viewBox="0 0 320 190" class="sim-svg" role="img" aria-label="ภาพจำลองโพรงจมูก">
+            <rect x="0" y="0" width="320" height="190" rx="16" fill="#ECFDF5"/>
+            <path d="M125 32 L105 78 Q82 108 102 124 L125 128 L125 145 L108 152" fill="#FFE0BD" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M112 118 Q138 78 215 84 Q242 90 245 142 L212 142 Q212 112 195 112 Q155 115 122 124 Z"
+              fill="#FDA4AF" stroke="#BE123C" stroke-width="2.5"/>
+            <text x="232" y="74" font-size="12" font-weight="bold" fill="#9F1239" text-anchor="middle">ทางลงคอ</text>
+            <text x="155" y="64" font-size="12" font-weight="bold" fill="#047857" text-anchor="middle">โพรงจมูก</text>
+            ${state !== 'battery' ? `<circle cx="${beadPos.cx}" cy="${beadPos.cy}" r="11" fill="#EF4444" stroke="#7F1D1D" stroke-width="2.5" class="${state === 'idle' ? 'anim-pulse' : ''}"/>` : ''}
+            ${extra}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderThroatSVG(state) {
+      let statusBadge = { text: '🐟 มีก้างปลาติดอยู่ที่คอ เจ็บแปลบเวลากลืน!', bg: '#FCE7F3', fg: '#BE185D' };
+      let scene = `
+        <g class="anim-wiggle">
+          <path d="M148 92 L176 84 M156 89 L158 96 M165 87 L167 93" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+          <path d="M148 92 L176 84" stroke="#64748B" stroke-width="2"/>
+        </g>
+        <text x="160" y="172" font-size="13" font-weight="bold" fill="#BE185D" text-anchor="middle">ก้างปลาติดอยู่ที่ผนังคอ</text>
+      `;
+
+      if (state === 'fish_rice') {
+        statusBadge = { text: '❌ ห้ามกลืนข้าวปั้นตาม! ข้าวจะดันก้างปลาให้ปักลึกกว่าเดิม!', bg: '#FEE2E2', fg: '#B91C1C' };
+        scene = `
+          <circle cx="156" cy="95" r="22" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" class="anim-pulse"/>
+          <text x="156" y="99" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">ข้าวปั้น</text>
+          <path d="M168 95 L194 102" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="160" y="172" font-size="13" font-weight="bold" fill="#DC2626" text-anchor="middle">⚠️ ดันก้างปักลึก เจ็บหนักกว่าเดิม!</text>
+        `;
+      } else if (state === 'fish_stop') {
+        statusBadge = { text: '✅ หยุดกินอาหาร บ้วนทิ้ง แล้วให้ผู้ใหญ่พาไปหาคุณหมอคีบออก!', bg: '#DCFCE7', fg: '#15803D' };
+        scene = `
+          <path d="M105 88 L158 88" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="170" cy="88" r="10" fill="#BAE6FD" stroke="#0284C7" stroke-width="2" class="anim-pulse"/>
+          <text x="160" y="172" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">✨ คุณหมอใช้เครื่องมือคีบออกปลอดภัย!</text>
+        `;
+      } else if (state === 'choke_cough') {
+        statusBadge = { text: '🗣️ ถ้ายังไอมีเสียง พูดได้: ให้ก้มหน้าแล้ว "ไอแรงๆ" ช่วยดันของออก!', bg: '#DCFCE7', fg: '#15803D' };
+        scene = `
+          <circle cx="154" cy="112" r="11" fill="#F97316" stroke="#9A3412" stroke-width="2" class="anim-float"/>
+          <path d="M140 105 Q115 92 92 96" fill="none" stroke="#10B981" stroke-width="3.5" stroke-dasharray="6 4" class="water-stream"/>
+          <text x="160" y="172" font-size="13" font-weight="bold" fill="#15803D" text-anchor="middle">💨 แค่กๆ! ไอแรงๆ ดันของออกมา!</text>
+        `;
+      } else if (state === 'choke_heimlich') {
+        statusBadge = { text: '🚨 พูดไม่ออก หายใจไม่ออก! รีบโทร 1669 + ผู้ใหญ่รัดกระตุกหน้าท้อง!', bg: '#FEE2E2', fg: '#991B1B' };
+        scene = `
+          <ellipse cx="158" cy="126" rx="18" ry="13" fill="#F97316" stroke="#7C2D12" stroke-width="2.5" class="anim-pulse"/>
+          <text x="158" y="130" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">อุดตัน!</text>
+          <path d="M158 158 L158 142" stroke="#16A34A" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="158,136 152,146 164,146" fill="#16A34A"/>
+          <text x="160" y="175" font-size="12" font-weight="bold" fill="#DC2626" text-anchor="middle">🚨 โทร 1669 + ดันท้องเฉียงขึ้น (เด็กโต &gt;1 ขวบ)</text>
+        `;
+      }
+
+      return `
+        <div class="sim-frame sim-frame-throat">
+          <div class="sim-status-wrap">
+            <span class="sim-status-pill" style="background:${statusBadge.bg}; color:${statusBadge.fg}">${statusBadge.text}</span>
+          </div>
+          <svg viewBox="0 0 320 192" class="sim-svg" role="img" aria-label="ภาพจำลองลำคอและหลอดลม">
+            <rect x="0" y="0" width="320" height="192" rx="16" fill="#FDF2F8"/>
+            <path d="M88 68 Q125 62 158 68 Q186 74 186 105 L186 155 L134 155 L134 108 Q112 106 88 96 Z"
+              fill="#FDA4AF" stroke="#9D174D" stroke-width="3" stroke-linejoin="round"/>
+            <text x="86" y="56" font-size="12" font-weight="bold" fill="#9D174D" text-anchor="middle">ช่องปาก</text>
+            <text x="235" y="108" font-size="12" font-weight="bold" fill="#9D174D" text-anchor="middle">ลำคอ &amp; หลอดลม</text>
+            <line x1="190" y1="104" x2="202" y2="104" stroke="#9D174D" stroke-width="1.5"/>
+            ${scene}
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderSimSVG(tab) {
+      const s = simState[tab];
+      if (tab === 'ear') return renderEarSVG(s);
+      if (tab === 'eye') return renderEyeSVG(s);
+      if (tab === 'nose') return renderNoseSVG(s);
+      if (tab === 'throat') return renderThroatSVG(s);
+      return '';
+    }
+
+    function setSim(tab, newState, tone) {
+      simState[tab] = newState;
+      if (tone === 'good') playTone('good');
+      else if (tone === 'bad' || tone === 'danger') playTone('warn');
+      else playTone('pop');
+      renderStage();
+    }
+
+    function renderOrganView(tab) {
+      const d = ORGAN_DATA[tab];
+      const currentSim = simState[tab];
+
+      const simButtonsHtml = d.simButtons.map(btn => {
+        const isActive = currentSim === btn.id;
+        let activeCls = '';
+        if (isActive) {
+          if (btn.tone === 'good') activeCls = 'active-good';
+          else if (btn.tone === 'bad' || btn.tone === 'danger') activeCls = 'active-bad';
+          else activeCls = 'active-neutral';
+        }
+        return `
+          <button type="button" onclick="setSim('${tab}', '${btn.id}', '${btn.tone}')" class="sim-btn ${activeCls}">
+            ${btn.label}
+          </button>
+        `;
+      }).join('');
+
+      const commonHtml = d.commonItems.map(item => `
+        <div class="item-box">
+          <div class="item-icon">${item.icon}</div>
+          <div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-desc">${item.desc}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const symptomsHtml = d.symptoms.map(s => `
+        <li><span>🔸</span><span>${s}</span></li>
+      `).join('');
+
+      const dosHtml = d.dos.map(item => `
+        <div class="do-card">
+          <div class="do-title"><span>✅</span><span>${item.title}</span></div>
+          <p class="card-detail">${item.detail}</p>
+        </div>
+      `).join('');
+
+      const dontsHtml = d.donts.map(item => `
+        <div class="dont-card">
+          <div class="dont-title"><span>❌</span><span>${item.title}</span></div>
+          <p class="card-detail">${item.detail}</p>
+        </div>
+      `).join('');
+
+      const redFlagsHtml = d.redFlags.map(r => `
+        <li><span>🚨</span><span><strong>${r}</strong></span></li>
+      `).join('');
+
+      const preventionHtml = d.prevention.map(p => `
+        <li><span>🛡️</span><span>${p}</span></li>
+      `).join('');
+
+      const nextTabMap = { ear: 'eye', eye: 'nose', nose: 'throat', throat: 'quiz' };
+      const nextLabelMap = { ear: 'ต่อไป: 2. เข้าตา 👀', eye: 'ต่อไป: 3. เข้าจมูก 👃', nose: 'ต่อไป: 4. ติดคอ 👄', throat: 'ไปเล่นเกมทบทวน 🎮' };
+
+      return `
+        <div class="stage-stack anim-pop">
+          <section class="card card-strong">
+            <span class="badge-sub ${d.badgeClass}">หัวข้อย่อย · เรียนรู้ผ่านภาพจำลอง</span>
+            <h2 class="sec-title">${d.title}</h2>
+            <p class="subtitle">${d.subtitle}</p>
+
+            ${renderSimSVG(tab)}
+
+            <div>
+              <div class="sim-prompt">👇 ${d.simPrompt}</div>
+              <div class="sim-btn-row">${simButtonsHtml}</div>
+            </div>
+          </section>
+
+          <div class="grid-2">
+            <section class="card">
+              <h3 class="sub-heading">
+                <span class="num-pill" style="background:${d.numBg}; color:${d.numFg};">1</span>
+                สิ่งแปลกปลอมที่พบบ่อย
+              </h3>
+              <div class="items-grid">${commonHtml}</div>
+            </section>
+
+            <section class="card">
+              <h3 class="sub-heading">
+                <span class="num-pill" style="background:#E0F2FE; color:#0369A1;">2</span>
+                อาการสังเกต (รู้ได้อย่างไรว่าเข้าแล้ว?)
+              </h3>
+              <div class="symptom-box">
+                <ul class="clean-list">${symptomsHtml}</ul>
+              </div>
+            </section>
+          </div>
+
+          <section class="card">
+            <h3 class="sub-heading">
+              <span class="num-pill" style="background:#D1FAE5; color:#047857;">3</span>
+              วิธีรับมือ: สิ่งที่ควรทำ vs ข้อห้ามเด็ดขาด
+            </h3>
+            <div class="grid-2">
+              <div class="col-stack">
+                <div class="col-label-good">✅ สิ่งที่ต้องรีบทำ</div>
+                ${dosHtml}
+              </div>
+              <div class="col-stack">
+                <div class="col-label-bad">❌ ข้อห้ามเด็ดขาด!</div>
+                ${dontsHtml}
+              </div>
+            </div>
+          </section>
+
+          <div class="grid-2">
+            <section class="redflag-card">
+              <h3 class="sub-heading" style="color:#9F1239;">
+                <span>🏥</span> 4. สัญญาณอันตราย (ต้องรีบไปหาหมอทันที!)
+              </h3>
+              <ul class="clean-list">${redFlagsHtml}</ul>
+            </section>
+
+            <section class="prevent-card">
+              <h3 class="sub-heading" style="color:#3730A3;">
+                <span>🌟</span> 5. วิธีป้องกันไม่ให้เกิดขึ้นอีก
+              </h3>
+              <ul class="clean-list">${preventionHtml}</ul>
+            </section>
+          </div>
+
+          <div class="next-wrap">
+            <button type="button" class="next-btn" onclick="switchTab('${nextTabMap[tab]}')">
+              ${nextLabelMap[tab]} ➔
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuizView() {
+      if (quizCompleted) {
+        const stars = quizScore >= 5 ? '🏆 ยอดเยี่ยมระดับฮีโร่!' : quizScore >= 3 ? '👏 เก่งมากเลย!' : '💪 ลองทบทวนอีกครั้งนะ!';
+        return `
+          <section class="card card-strong anim-pop" style="text-align:center; border-color:#FCD34D; padding:28px 20px;">
+            <div class="anim-float" style="font-size:48px;">🎓</div>
+            <h2 class="sec-title" style="margin-top:8px;">${stars}</h2>
+            <p style="font-size:18px; font-weight:800; color:#D97706; margin:10px 0;">
+              คะแนนของคุณ: ${quizScore} / ${QUIZ_DATA.length} ข้อ
+            </p>
+            <p class="subtitle" style="max-width:460px; margin:0 auto 18px;">
+              หนูๆ ได้เรียนรู้วิธีดูแลตัวเองเมื่อมีสิ่งแปลกปลอมเข้า หู ตา จมูก และคอ แล้ว! อย่าลืมจำไว้ว่า "ไม่แหย่ ไม่ขยี้ ไม่กลืนข้าวปั้น และรีบบอกผู้ใหญ่ทันที" นะคะ
+            </p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+              <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 เล่นเกมใหม่อีกครั้ง</button>
+              <button type="button" class="btn-secondary" onclick="switchTab('ear')">👂 กลับไปทบทวนบทเรียน</button>
+            </div>
+          </section>
+        `;
+      }
+
+      const item = QUIZ_DATA[quizIndex];
+      const optionsHtml = item.options.map((opt, idx) => {
+        let cls = '';
+        let icon = ['ก.', 'ข.', 'ค.'][idx];
+        if (quizAnswered) {
+          if (idx === item.correct) {
+            cls = 'opt-correct';
+            icon = '✅';
+          } else if (idx === quizSelected) {
+            cls = 'opt-wrong';
+            icon = '❌';
+          } else {
+            cls = 'opt-dim';
+          }
+        }
+        return `
+          <button type="button" ${quizAnswered ? 'disabled' : ''} onclick="answerQuiz(${idx})" class="quiz-option ${cls}">
+            <span class="opt-letter">${icon}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <section class="card card-strong anim-pop" style="display:flex; flex-direction:column; gap:16px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; border-bottom:1.5px solid #E2E8F0; padding-bottom:12px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="badge-sub" style="margin:0; background:#F3E8FF; color:#7E22CE; border-color:#D8B4FE;">${item.organ}</span>
+              <span style="font-size:13px; font-weight:700; color:#475569;">ข้อที่ ${quizIndex + 1} จาก ${QUIZ_DATA.length}</span>
+            </div>
+            <div style="font-size:13px; font-weight:800; color:#D97706;">คะแนนสะสม: ${quizScore} ⭐</div>
+          </div>
+
+          <h2 style="margin:0; font-size:18px; font-weight:800; line-height:1.45;">${item.q}</h2>
+
+          <div class="col-stack">${optionsHtml}</div>
+
+          ${quizAnswered ? `
+            <div class="explain-box ${quizSelected === item.correct ? 'explain-good' : 'explain-warn'}">
+              <div style="font-weight:800; font-size:14px; margin-bottom:4px;">
+                ${quizSelected === item.correct ? '🎉 ถูกต้องแล้วเก่งมาก!' : '💡 มาดูคำตอบที่ถูกต้องกันนะ:'}
+              </div>
+              <p style="margin:0 0 12px; font-size:13.5px;">${item.explain}</p>
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="btn-primary" onclick="nextQuiz()">
+                  ${quizIndex + 1 < QUIZ_DATA.length ? 'ข้อต่อไป ➔' : 'ดูผลคะแนน 🏆'}
+                </button>
+              </div>
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function answerQuiz(idx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      quizSelected = idx;
+      if (idx === QUIZ_DATA[quizIndex].correct) {
+        quizScore++;
+        playTone('good');
+      } else {
+        playTone('warn');
+      }
+      renderStage();
+    }
+
+    function nextQuiz() {
+      playTone('pop');
+      if (quizIndex + 1 < QUIZ_DATA.length) {
+        quizIndex++;
+        quizAnswered = false;
+        quizSelected = null;
+      } else {
+        quizCompleted = true;
+        playTone('good');
+      }
+      renderStage();
+    }
+
+    function restartQuiz() {
+      playTone('pop');
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      quizSelected = null;
+      quizCompleted = false;
+      renderStage();
+    }
+
+    function updateTabButtons() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const tab = btn.getAttribute('data-tab');
+        btn.className = tab === currentTab ? `tab-btn active-${tab}` : 'tab-btn';
+      });
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      visited[tab] = true;
+      playTone('pop');
+      updateStars();
+      updateTabButtons();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStage() {
+      const stage = document.getElementById('main-stage');
+      stage.innerHTML = currentTab === 'quiz' ? renderQuizView() : renderOrganView(currentTab);
+    }
+
+    updateStars();
+    updateTabButtons();
+    renderStage();
+  </script>
+</body>
+</html>
