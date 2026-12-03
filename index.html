@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>สื่อการสอนอนิเมชั่น: สิ่งแปลกปลอมเข้า ตา หู จมูก คอ</title>
+  <title>สื่อการสอน: สิ่งแปลกปลอมเข้า ตา หู จมูก คอ (สไลด์สอนจริง + อนิเมชั่น)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -26,37 +26,37 @@
       color: var(--text-main);
       font-family: 'Leelawadee UI', 'Sarabun', 'Noto Sans Thai', 'Segoe UI', system-ui, -apple-system, sans-serif;
       font-size: 15px;
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
     button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
 
     .app-shell {
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 12px 12px 24px;
+      padding: 10px 10px 22px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     @media (min-width: 640px) {
-      .app-shell { padding: 18px 20px 28px; gap: 14px; }
+      .app-shell { padding: 14px 18px 26px; gap: 12px; }
     }
 
-    /* Top Control Bar */
+    /* Topbar */
     .topbar {
       background: var(--bg-card);
       border: 2px solid #FDE68A;
-      border-radius: 20px;
-      padding: 10px 14px;
+      border-radius: 18px;
+      padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
     .brand-mini {
@@ -67,33 +67,28 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
       background: linear-gradient(135deg, #FDE047, #FB923C, #F472B6);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       flex-shrink: 0;
       border: 2px solid #FFFFFF;
-      box-shadow: 0 2px 8px rgba(251, 146, 60, 0.25);
     }
 
     .brand-title {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      color: var(--text-main);
       line-height: 1.25;
     }
-
-    @media (min-width: 640px) {
-      .brand-title { font-size: 16px; }
-    }
+    @media (min-width: 640px) { .brand-title { font-size: 15px; } }
 
     .slide-counter-badge {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: #0369A1;
       background: #E0F2FE;
       padding: 2px 10px;
@@ -116,19 +111,31 @@
       background: #F8FAFC;
       color: var(--text-main);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background 0.15s ease;
     }
-
     .tool-btn:hover { background: #E2E8F0; }
+
+    .anim-quick-btn {
+      padding: 7px 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #0EA5E9, #6366F1);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.25);
+    }
 
     /* Progress Bar */
     .progress-track {
       width: 100%;
-      height: 8px;
+      height: 7px;
       background: #E2E8F0;
       border-radius: 999px;
       overflow: hidden;
@@ -138,10 +145,10 @@
       height: 100%;
       background: linear-gradient(90deg, #FBBF24, #38BDF8, #34D399, #F472B6);
       border-radius: 999px;
-      transition: width 0.3s ease;
+      transition: width 0.25s ease;
     }
 
-    /* Chapter Quick Jump Strip */
+    /* Chapter Pills */
     .chapter-strip {
       display: flex;
       align-items: center;
@@ -151,7 +158,6 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-
     .chapter-strip::-webkit-scrollbar { display: none; }
 
     .chap-pill {
@@ -161,11 +167,9 @@
       border: 1.5px solid var(--border-soft);
       background: var(--bg-card);
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
-      transition: all 0.15s ease;
     }
-
     .chap-pill.active {
       background: #0EA5E9;
       border-color: #0284C7;
@@ -173,25 +177,123 @@
       box-shadow: 0 2px 8px rgba(14, 165, 233, 0.25);
     }
 
-    /* Slide Viewport */
-    .slide-card {
+    /* Main Slide Stage */
+    .slide-stage {
       background: var(--bg-card);
       border: 2px solid var(--border-soft);
-      border-radius: 26px;
-      padding: 18px 16px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
-      min-height: 430px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.07);
+      position: relative;
+    }
+
+    .canva-slide-wrap {
+      background: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 100%;
+    }
+
+    .canva-slide-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 76vh;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .slide-caption-bar {
+      background: #FFFFFF;
+      border-top: 1.5px solid #E2E8F0;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Interactive Animation Slide Container */
+    .interactive-slide {
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      animation: slideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 14px;
+      animation: popIn 0.25s ease-out;
+    }
+    @media (min-width: 640px) { .interactive-slide { padding: 24px 26px; } }
+
+    .slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .tag-blue { background: #E0F2FE; color: #0369A1; }
+    .tag-amber { background: #FEF3C7; color: #B45309; }
+    .tag-green { background: #D1FAE5; color: #047857; }
+    .tag-pink { background: #FCE7F3; color: #BE185D; }
+    .tag-purple { background: #F3E8FF; color: #7E22CE; }
+
+    .slide-h1 { margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; }
+    @media (min-width: 640px) { .slide-h1 { font-size: 24px; } }
+
+    /* Simulator Box */
+    .sim-frame { border-radius: 20px; padding: 12px; border: 2px solid #E2E8F0; }
+    .sim-ear { background: #FFFDF7; border-color: #FCD34D; }
+    .sim-eye { background: #F0F9FF; border-color: #7DD3FC; }
+    .sim-nose { background: #ECFDF5; border-color: #6EE7B7; }
+    .sim-throat { background: #FDF2F8; border-color: #F9A8D4; }
+
+    .sim-status {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
     }
 
-    @media (min-width: 640px) {
-      .slide-card { padding: 26px 28px; min-height: 490px; }
+    .sim-svg {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      margin: 8px auto 0;
+      user-select: none;
     }
 
-    /* Bottom Next/Prev Controls */
+    .sim-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .sim-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .sim-btn.active-neutral { background: #FBBF24; border-color: #D97706; color: #1E293B; }
+    .sim-btn.active-good { background: #10B981; border-color: #047857; color: #FFFFFF; }
+    .sim-btn.active-bad, .sim-btn.active-danger { background: #EF4444; border-color: #B91C1C; color: #FFFFFF; }
+
+    /* Bottom Controls */
     .nav-footer {
       display: flex;
       align-items: center;
@@ -210,10 +312,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-
-    .nav-btn:active:not(:disabled) { transform: scale(0.97); }
     .nav-btn:disabled { opacity: 0.4; cursor: default; }
 
     .nav-btn-next {
@@ -229,218 +328,7 @@
       text-align: center;
       display: none;
     }
-
-    @media (min-width: 640px) {
-      .nav-hint { display: block; }
-    }
-
-    /* Typography & Layout Helpers */
-    .slide-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
-      width: fit-content;
-    }
-
-    .tag-blue { background: #E0F2FE; color: #0369A1; }
-    .tag-amber { background: #FEF3C7; color: #B45309; }
-    .tag-green { background: #D1FAE5; color: #047857; }
-    .tag-pink { background: #FCE7F3; color: #BE185D; }
-    .tag-purple { background: #F3E8FF; color: #7E22CE; }
-    .tag-red { background: #FEE2E2; color: #B91C1C; }
-
-    .slide-h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-      line-height: 1.3;
-    }
-
-    @media (min-width: 640px) {
-      .slide-h1 { font-size: 28px; }
-    }
-
-    .slide-lead {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--text-muted);
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 720px) {
-      .grid-2 { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .grid-3 { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .grid-steps {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .grid-steps { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 900px) {
-      .grid-steps-4 { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .box-soft {
-      background: var(--bg-soft);
-      border: 1.5px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 14px;
-    }
-
-    .box-good {
-      background: #ECFDF5;
-      border: 1.5px solid #A7F3D0;
-      border-radius: 18px;
-      padding: 14px;
-    }
-
-    .box-bad {
-      background: #FFF1F2;
-      border: 1.5px solid #FECDD3;
-      border-radius: 18px;
-      padding: 14px;
-    }
-
-    .box-warn {
-      background: #FFFBEB;
-      border: 1.5px solid #FDE68A;
-      border-radius: 18px;
-      padding: 14px;
-    }
-
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 9px;
-      background: #0EA5E9;
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    /* Interactive Question Reveal */
-    .q-card {
-      background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
-      border: 2px solid #FCD34D;
-      border-radius: 22px;
-      padding: 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .reveal-btn {
-      padding: 10px 18px;
-      border-radius: 14px;
-      border: none;
-      background: #0284C7;
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 800;
-      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
-    }
-
-    .answer-drawer {
-      width: 100%;
-      max-width: 680px;
-      background: #FFFFFF;
-      border: 2px solid #7DD3FC;
-      border-radius: 16px;
-      padding: 14px 16px;
-      text-align: left;
-      animation: popIn 0.22s ease-out;
-    }
-
-    /* Mind Map Interactive Cards */
-    .mm-card {
-      border-radius: 18px;
-      padding: 14px;
-      border: 2px solid;
-      text-align: left;
-      transition: transform 0.12s ease;
-    }
-
-    .mm-card:active { transform: scale(0.98); }
-
-    /* Simulator Styles */
-    .sim-frame {
-      border-radius: 20px;
-      padding: 12px;
-      border: 2px solid #E2E8F0;
-    }
-    .sim-ear { background: #FFFDF7; border-color: #FCD34D; }
-    .sim-eye { background: #F0F9FF; border-color: #7DD3FC; }
-    .sim-nose { background: #ECFDF5; border-color: #6EE7B7; }
-    .sim-throat { background: #FDF2F8; border-color: #F9A8D4; }
-
-    .sim-status {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .sim-svg {
-      display: block;
-      width: 100%;
-      max-width: 400px;
-      height: auto;
-      margin: 6px auto 0;
-      user-select: none;
-    }
-
-    .sim-btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 10px;
-    }
-
-    .sim-btn {
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 2px solid #CBD5E1;
-      background: #FFFFFF;
-      color: var(--text-main);
-      font-size: 12.5px;
-      font-weight: 800;
-    }
-
-    .sim-btn.active-neutral { background: #FBBF24; border-color: #D97706; color: #1E293B; }
-    .sim-btn.active-good { background: #10B981; border-color: #047857; color: #FFFFFF; }
-    .sim-btn.active-bad, .sim-btn.active-danger { background: #EF4444; border-color: #B91C1C; color: #FFFFFF; }
+    @media (min-width: 680px) { .nav-hint { display: block; } }
 
     /* Quiz */
     .quiz-opt {
@@ -468,27 +356,42 @@
       justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0;
     }
 
+    .box-good { background: #ECFDF5; border: 1.5px solid #A7F3D0; border-radius: 16px; padding: 14px; }
+    .box-warn { background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 16px; padding: 14px; }
+
+    .reveal-btn {
+      padding: 10px 18px; border-radius: 14px; border: none;
+      background: #0284C7; color: #FFFFFF; font-size: 14px; font-weight: 800;
+    }
+
+    /* Quick Animation Overlay Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+      animation: popIn 0.2s ease-out;
+    }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 24px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
     /* Animations */
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateX(14px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(-4deg); }
-      50% { transform: rotate(4deg); }
-    }
-    @keyframes pulseSoft {
-      0%, 100% { transform: scale(1); opacity: 0.92; }
-      50% { transform: scale(1.06); opacity: 1; }
-    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    @keyframes floaty { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @keyframes wiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    @keyframes pulseSoft { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.06); opacity: 1; } }
     @keyframes bugCrawl {
       0% { transform: translate(0px, 0px) rotate(0deg); }
       25% { transform: translate(12px, -3px) rotate(8deg); }
@@ -496,10 +399,7 @@
       75% { transform: translate(14px, -2px) rotate(5deg); }
       100% { transform: translate(0px, 0px) rotate(0deg); }
     }
-    @keyframes waterFlow {
-      0% { stroke-dashoffset: 60; opacity: 0.95; }
-      100% { stroke-dashoffset: 0; opacity: 0.45; }
-    }
+    @keyframes waterFlow { 0% { stroke-dashoffset: 60; opacity: 0.95; } 100% { stroke-dashoffset: 0; opacity: 0.45; } }
 
     .anim-float { animation: floaty 3s ease-in-out infinite; }
     .anim-wiggle { animation: wiggle 1.4s ease-in-out infinite; }
@@ -509,18 +409,20 @@
   </style>
 </head>
 <body>
-  <div class="app-shell" id="app-root">
-    <!-- Top Bar -->
+  <div class="app-shell">
     <header class="topbar">
       <div class="brand-mini">
         <div class="brand-icon" aria-hidden="true">🩺</div>
         <div>
-          <div class="brand-title">สื่อการสอน: สิ่งแปลกปลอมเข้า ตา หู จมูก คอ</div>
-          <span id="slide-counter" class="slide-counter-badge">สไลด์ 1 / 15</span>
+          <div class="brand-title">สไลด์สอนจริง + อนิเมชั่น: สิ่งแปลกปลอมเข้า ตา หู จมูก คอ</div>
+          <span id="slide-counter" class="slide-counter-badge">หน้า 1 / 53</span>
         </div>
       </div>
 
       <div class="topbar-tools">
+        <button type="button" id="quick-anim-btn" class="anim-quick-btn" onclick="openQuickAnim()" style="display:none;">
+          <span>🎬</span><span id="quick-anim-label">เปิดอนิเมชั่น</span>
+        </button>
         <button type="button" class="tool-btn" onclick="toggleSound()">
           <span id="sound-icon">🔊</span><span id="sound-text">เสียง</span>
         </button>
@@ -530,44 +432,67 @@
       </div>
     </header>
 
-    <!-- Progress Bar -->
     <div class="progress-track" aria-hidden="true">
-      <div id="progress-fill" class="progress-fill" style="width: 6.6%;"></div>
+      <div id="progress-fill" class="progress-fill" style="width: 2%;"></div>
     </div>
 
-    <!-- Chapter Quick-Jump Pills -->
     <nav class="chapter-strip" aria-label="ข้ามไปยังบทเรียน">
-      <button type="button" class="chap-pill" data-chap="0" onclick="goSlide(0)">🏠 หน้าปก &amp; Mind Map</button>
-      <button type="button" class="chap-pill" data-chap="3" onclick="goSlide(3)">👀 1. เข้าตา</button>
-      <button type="button" class="chap-pill" data-chap="7" onclick="goSlide(7)">👂 2. เข้าหู</button>
-      <button type="button" class="chap-pill" data-chap="10" onclick="goSlide(10)">👃 3. เข้าจมูก</button>
-      <button type="button" class="chap-pill" data-chap="12" onclick="goSlide(12)">👄 4. เข้าคอ &amp; Heimlich</button>
-      <button type="button" class="chap-pill" data-chap="14" onclick="goSlide(14)">🎮 เกมทบทวน</button>
+      <button type="button" class="chap-pill" data-idx="0" onclick="goSlide(0)">🏠 ปก &amp; Mind Map (1-3)</button>
+      <button type="button" class="chap-pill" data-idx="3" onclick="goSlide(3)">👀 เข้าตา (4-13)</button>
+      <button type="button" class="chap-pill" data-idx="14" onclick="goSlide(14)">👂 เข้าหู (14-26)</button>
+      <button type="button" class="chap-pill" data-idx="28" onclick="goSlide(28)">👃 เข้าจมูก (27-30)</button>
+      <button type="button" class="chap-pill" data-idx="33" onclick="goSlide(33)">👄 เข้าคอ (31-35)</button>
+      <button type="button" class="chap-pill" data-idx="39" onclick="goSlide(39)">🚨 Heimlich (36-48)</button>
+      <button type="button" class="chap-pill" data-idx="52" onclick="goSlide(52)">🎮 เกมทบทวน</button>
     </nav>
 
-    <!-- Active Slide Stage -->
-    <main id="slide-stage" class="slide-card"></main>
+    <main id="slide-stage" class="slide-stage"></main>
 
-    <!-- Prev / Next Navigation -->
     <footer class="nav-footer">
       <button type="button" id="btn-prev" class="nav-btn" onclick="prevSlide()">◀ ก่อนหน้า</button>
-      <div class="nav-hint">💡 กดลูกศร <strong>← / →</strong> บนคีย์บอร์ด หรือปัดซ้าย-ขวาบนมือถือเพื่อเปลี่ยนสไลด์</div>
+      <div class="nav-hint">💡 กดลูกศร <strong>← / →</strong> บนคีย์บอร์ด หรือปัดซ้าย-ขวาบนมือถือ/แท็บเล็ตเพื่อเปลี่ยนหน้า</div>
       <button type="button" id="btn-next" class="nav-btn nav-btn-next" onclick="nextSlide()">ถัดไป ▶</button>
     </footer>
   </div>
 
+  <div id="modal-root"></div>
+
   <script>
-    let currentSlide = 0;
-    const TOTAL_SLIDES = 15;
+    // Build the 53-step Unified Deck:
+    // 48 real Canva slides (slides/slide_01.jpg .. slide_48.jpg) + 5 interactive animation/quiz slides
+    const DECK = [];
+    for (let p = 1; p <= 48; p++) {
+      let organ = null;
+      let label = 'สไลด์สอน';
+      if (p <= 3) label = 'นำเข้าสู่บทเรียน';
+      else if (p <= 13) { organ = 'eye'; label = 'เรื่องที่ 1: สิ่งแปลกปลอมเข้าตา'; }
+      else if (p <= 26) { organ = 'ear'; label = 'เรื่องที่ 2: สิ่งแปลกปลอมเข้าหู'; }
+      else if (p <= 30) { organ = 'nose'; label = 'เรื่องที่ 3: สิ่งแปลกปลอมเข้าจมูก'; }
+      else if (p <= 35) { organ = 'throat'; label = 'เรื่องที่ 4: สิ่งแปลกปลอมเข้าคอ'; }
+      else { organ = 'throat'; label = 'การช่วยเหลือแบบ Heimlich Maneuver'; }
+
+      DECK.push({
+        type: 'pdf',
+        pdfPage: p,
+        src: `slides/slide_${String(p).padStart(2, '0')}.jpg`,
+        organ,
+        label
+      });
+
+      // Insert Interactive Animation right after key teaching points!
+      if (p === 9) DECK.push({ type: 'anim', organ: 'eye', label: '🎬 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าตา' });
+      if (p === 25) DECK.push({ type: 'anim', organ: 'ear', label: '🎬 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าหู' });
+      if (p === 30) DECK.push({ type: 'anim', organ: 'nose', label: '🎬 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าจมูก' });
+      if (p === 35) DECK.push({ type: 'anim', organ: 'throat', label: '🎬 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าคอ' });
+    }
+    DECK.push({ type: 'quiz', organ: null, label: '🎮 เกมทบทวนความรู้ท้ายคาบ' });
+
+    let currentIdx = 0;
     let soundEnabled = true;
     let audioCtx = null;
-
-    // Interactive States inside Slides
-    let mmOpen = { eye: false, ear: false, nose: false, throat: false };
-    let qReveal = { eye: false, ear: false, nose: false, throat: false };
+    let modalOrgan = null;
     let simState = { eye: 'idle', ear: 'bug', nose: 'idle', throat: 'idle' };
 
-    // Quiz State
     let quizIdx = 0;
     let quizScore = 0;
     let quizAnswered = false;
@@ -587,11 +512,11 @@
         q: 'ถ้าน้ำยาล้างจานหรือสารเคมีกระเด็นเข้าตา ต้องจัดท่าและล้างตาอย่างไร?',
         options: [
           'นอนหงายแล้วหยอดน้ำนิดเดียว',
-          'นอนตะแคงให้ตาข้างที่ถูกสารอยู่ด้านล่าง แล้วเปิดน้ำสะอาดไหลผ่านต่อเนื่อง',
+          'นอนตะแคงให้ตาข้างที่ถูกสารอยู่ด้านล่าง แล้วเปิดน้ำสะอาดไหลผ่านอย่างน้อย 5 นาที',
           'ใช้ผ้าแห้งเช็ดแรงๆ ทันที'
         ],
         correct: 1,
-        explain: 'เก่งมาก! ต้องให้ตาข้างที่โดนสารอยู่ด้านล่างเพื่อไม่ให้สารไหลเข้าตาอีกข้าง และเปิดน้ำสะอาดไหลผ่านทันทีก่อนรีบไปโรงพยาบาล!'
+        explain: 'เก่งมาก! ต้องนอนตะแคงให้ตาข้างที่โดนสารอยู่ด้านล่างเพื่อไม่ให้สารไหลเข้าตาอีกข้าง และเปิดน้ำสะอาดไหลผ่านทันทีก่อนรีบไปโรงพยาบาล!'
       },
       {
         organ: '👂 เรื่องหู',
@@ -602,7 +527,7 @@
           'เอาน้ำเย็นจัดเทกรอกใส่หู'
         ],
         correct: 1,
-        explain: 'ใช่เลย! น้ำมันจะช่วยให้แมลงหยุดดิ้นและลอยออกมา แต่ถ้าเป็น "วัตถุแข็ง/เมล็ดพืช" ห้ามหยอดน้ำ/น้ำมัน และห้ามแคะเด็ดขาด ให้รีบไปพบแพทย์!'
+        explain: 'ใช่เลย! น้ำมันจะช่วยให้แมลงหยุดดิ้นและลอยออกมา แต่ถ้าเป็น "วัตถุแข็ง" ห้ามแคะและห้ามหยอดน้ำ/น้ำมัน ให้รีบไปพบแพทย์!'
       },
       {
         organ: '👃 เรื่องจมูก',
@@ -610,10 +535,10 @@
         options: [
           'ใช้กิ๊บหรือนิ้วล้วงแคะออกมาเอง',
           'บอกให้สูดหายใจเข้าทางจมูกแรงๆ',
-          'ห้ามแคะ! ให้อ้าปากหายใจ ปิดจมูกอีกข้างแล้วสั่งเบาๆ ถ้าไม่ออกรีบส่ง รพ.'
+          'ห้ามแคะ! ปิดจมูกอีกข้างแล้วสั่งออก ถ้าไม่ออกรีบนำส่งโรงพยาบาล'
         ],
         correct: 2,
-        explain: 'สุดยอด! ห้ามแคะเพราะจะดันลูกปัดเข้าไปลึกกว่าเดิม ถ้าสั่งเบาๆ แล้วไม่ออกต้องรีบไปโรงพยาบาลทันทีค่ะ'
+        explain: 'สุดยอด! ห้ามแคะเพราะจะดันลูกปัดเข้าไปลึกกว่าเดิม ถ้าสั่งไม่ออกต้องรีบนำส่งโรงพยาบาลทันทีค่ะ'
       },
       {
         organ: '👄 เรื่องคอ',
@@ -624,7 +549,7 @@
           'ถ้าเอาไม่ออกหรือเจ็บมากให้ไปพบแพทย์'
         ],
         correct: 0,
-        explain: 'ถูกต้อง! ข้าวปั้นอาจดันก้างปักลึกกว่าเดิม ส่วนน้ำมะนาว/น้ำส้มสายชูไม่สามารถละลายก้างปลาได้ค่ะ'
+        explain: 'ถูกต้อง! ข้าวปั้นอาจดันก้างปักลึกกว่าเดิม ส่วนน้ำมะนาว/น้ำสับปะรดไม่สามารถละลายก้างปลาได้ค่ะ'
       },
       {
         organ: '🚨 Heimlich Maneuver',
@@ -635,7 +560,7 @@
           'บริเวณลำคอ'
         ],
         correct: 1,
-        explain: 'เก่งมาก! วางกำปั้นหันนิ้วหัวแม่มือเข้าหาตัวผู้ป่วย ระหว่างลิ้นปี่และสะดือ แล้วดันเฉียงขึ้นแรงๆ (ส่วนทารก <1 ขวบ ให้คว่ำตบหลังสลับกดหน้าอก ห้ามรัดท้อง!)'
+        explain: 'เก่งมาก! วางกำปั้นหันนิ้วหัวแม่มือเข้าหาตัวผู้ป่วย ระหว่างลิ้นปี่และสะดือ แล้วดันเฉียงขึ้นแรงๆ 5 ครั้ง!'
       }
     ];
 
@@ -839,7 +764,7 @@
         bead = { cx: 196, cy: 106 };
         extra = `<line x1="80" y1="138" x2="178" y2="110" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/><circle cx="178" cy="110" r="5" fill="#F87171"/>`;
       } else if (state === 'blow') {
-        badge = { text: '✅ อ้าปากหายใจ ปิดจมูกอีกข้างแล้วสั่งเบาๆ ลูกปัดหลุดออกมา!', bg: '#DCFCE7', fg: '#15803D' };
+        badge = { text: '✅ อ้าปากหายใจ ปิดจมูกอีกข้างแล้วสั่งออก ลูกปัดหลุดออกมา!', bg: '#DCFCE7', fg: '#15803D' };
         bead = { cx: 74, cy: 146 };
         extra = `<path d="M165 110 Q120 118 88 138" fill="none" stroke="#10B981" stroke-width="3.5" stroke-dasharray="6 4"/>`;
       }
@@ -859,7 +784,7 @@
             <button type="button" class="sim-btn ${state==='idle'?'active-neutral':''}" onclick="setSim('nose','idle','neutral')">🔴 ลูกปัดติดจมูก</button>
             <button type="button" class="sim-btn ${state==='sniff'?'active-bad':''}" onclick="setSim('nose','sniff','bad')">😤 สูดเข้าแรงๆ</button>
             <button type="button" class="sim-btn ${state==='pick'?'active-bad':''}" onclick="setSim('nose','pick','bad')">🥢 ใช้นิ้วแคะ</button>
-            <button type="button" class="sim-btn ${state==='blow'?'active-good':''}" onclick="setSim('nose','blow','good')">😮 อ้าปาก+สั่งเบาๆ</button>
+            <button type="button" class="sim-btn ${state==='blow'?'active-good':''}" onclick="setSim('nose','blow','good')">😮 อ้าปาก+สั่งออก</button>
           </div>
         </div>
       `;
@@ -916,417 +841,108 @@
       `;
     }
 
+    function renderSim(organ) {
+      if (organ === 'eye') return svgEye(simState.eye);
+      if (organ === 'ear') return svgEar(simState.ear);
+      if (organ === 'nose') return svgNose(simState.nose);
+      if (organ === 'throat') return svgThroat(simState.throat);
+      return '';
+    }
+
     function setSim(organ, val, tone) {
       simState[organ] = val;
       if (tone === 'good') playTone('good');
       else if (tone === 'bad' || tone === 'danger') playTone('warn');
       else playTone('pop');
       renderSlide();
+      if (modalOrgan) renderModal();
     }
 
-    function toggleMM(key) {
-      mmOpen[key] = !mmOpen[key];
+    function openQuickAnim() {
+      const item = DECK[currentIdx];
+      if (!item.organ) return;
+      modalOrgan = item.organ;
       playTone('pop');
-      renderSlide();
+      renderModal();
     }
 
-    function toggleAllMM(open) {
-      mmOpen = { eye: open, ear: open, nose: open, throat: open };
-      playTone('pop');
-      renderSlide();
+    function closeModal() {
+      modalOrgan = null;
+      document.getElementById('modal-root').innerHTML = '';
     }
 
-    function toggleQ(key) {
-      qReveal[key] = !qReveal[key];
-      playTone('good');
-      renderSlide();
+    function renderModal() {
+      if (!modalOrgan) return;
+      const titles = {
+        eye: '👀 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าตา',
+        ear: '👂 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าหู',
+        nose: '👃 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าจมูก',
+        throat: '👄 อนิเมชั่นจำลอง: สิ่งแปลกปลอมเข้าคอ'
+      };
+      document.getElementById('modal-root').innerHTML = `
+        <div class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+          <div class="modal-box">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <strong style="font-size:16px;">${titles[modalOrgan]}</strong>
+              <button type="button" class="tool-btn" onclick="closeModal()">✕ ปิด</button>
+            </div>
+            ${renderSim(modalOrgan)}
+          </div>
+        </div>
+      `;
     }
 
-    // Slide Templates (15 Slides matching the 48-page PDF sequence)
-    function getSlideHTML(idx) {
-      switch (idx) {
-        case 0: // Slide 1: Cover
-          return `
-            <div style="text-align:center; padding: 12px 4px; display:flex; flex-direction:column; align-items:center; gap:14px;">
-              <span class="slide-tag tag-blue">📚 สื่อการสอนสุขศึกษา · ฉบับอนิเมชั่นรวมสไลด์</span>
-              <div class="anim-float" style="font-size:64px; line-height:1;">🩺</div>
-              <h1 class="slide-h1">สิ่งแปลกปลอมเข้า <span style="color:#0284C7;">ตา</span> <span style="color:#D97706;">หู</span> <span style="color:#059669;">จมูก</span> <span style="color:#DB2777;">คอ</span></h1>
-              <p class="slide-lead" style="max-width:560px;">
-                เรียนรู้การปฐมพยาบาลเบื้องต้นอย่างถูกวิธี ผ่านภาพอนิเมชั่นจำลอง คำถามชวนคิด และเกมทบทวนท้ายบทเรียน กดปุ่ม <strong>"ถัดไป ▶"</strong> เพื่อเริ่มสอนได้เลยค่ะ!
-              </p>
-              <div class="grid-2" style="width:100%; max-width:620px; margin-top:6px;">
-                <div class="box-soft" style="display:flex;align-items:center;gap:10px;text-align:left;">
-                  <span style="font-size:28px;">👀</span>
-                  <div><strong>1. เข้าตา</strong><div style="font-size:12.5px;color:#475569;">ไม่ฝัง / ฝังในตา / สารเคมี</div></div>
-                </div>
-                <div class="box-soft" style="display:flex;align-items:center;gap:10px;text-align:left;">
-                  <span style="font-size:28px;">👂</span>
-                  <div><strong>2. เข้าหู</strong><div style="font-size:12.5px;color:#475569;">น้ำเข้าหู / วัตถุ / แมลง</div></div>
-                </div>
-                <div class="box-soft" style="display:flex;align-items:center;gap:10px;text-align:left;">
-                  <span style="font-size:28px;">👃</span>
-                  <div><strong>3. เข้าจมูก</strong><div style="font-size:12.5px;color:#475569;">ลูกปัด / ของกลมลื่น</div></div>
-                </div>
-                <div class="box-soft" style="display:flex;align-items:center;gap:10px;text-align:left;">
-                  <span style="font-size:28px;">👄</span>
-                  <div><strong>4. เข้าคอ</strong><div style="font-size:12.5px;color:#475569;">ก้างปลา / ท่า Heimlich</div></div>
-                </div>
-              </div>
+    function renderQuizHTML() {
+      if (quizDone) {
+        const msg = quizScore >= 5 ? '🏆 ยอดเยี่ยมระดับฮีโร่!' : quizScore >= 3 ? '👏 เก่งมากเลย!' : '💪 ลองทบทวนอีกครั้งนะ!';
+        return `
+          <div class="interactive-slide" style="text-align:center;align-items:center;padding:30px 16px;">
+            <div class="anim-float" style="font-size:56px;">🎓</div>
+            <h1 class="slide-h1">${msg}</h1>
+            <div style="font-size:20px;font-weight:900;color:#D97706;">คะแนนรวม: ${quizScore} / ${QUIZ_DATA.length} ข้อ</div>
+            <p style="margin:0;color:#475569;max-width:460px;">เก่งมากค่ะนักเรียน! อย่าลืมกฎเหล็ก: ไม่ขยี้ตา ไม่แคะหู-จมูก ไม่กลืนข้าวปั้น และรีบบอกผู้ใหญ่ทันทีนะคะ</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
+              <button type="button" class="reveal-btn" onclick="restartQuiz()">🔄 เล่นเกมใหม่อีกครั้ง</button>
+              <button type="button" class="tool-btn" onclick="goSlide(0)">🏠 กลับหน้าปกสไลด์</button>
             </div>
-          `;
-
-        case 1: // Slide 2: Interactive Mind Map
-          return `
-            <span class="slide-tag tag-purple">🗺️ กิจกรรมนำเข้า: ผังสรุป Mind Map 4 ช่อง</span>
-            <h1 class="slide-h1">แผนผังสรุป: สิ่งแปลกปลอมเข้าสู่ร่างกาย</h1>
-            <p class="slide-lead">ครูสามารถให้นักเรียนช่วยกันตอบ หรือกดคลิกที่แต่ละช่องเพื่อเปิดเฉลยทีละหัวข้อได้เลยค่ะ</p>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="tool-btn" onclick="toggleAllMM(true)">👁️ เปิดเฉลยทั้งหมด</button>
-              <button type="button" class="tool-btn" onclick="toggleAllMM(false)">🙈 ซ่อนไว้ถามนักเรียน</button>
-            </div>
-            <div class="grid-2">
-              <button type="button" class="mm-card" style="background:#F0F9FF;border-color:#7DD3FC;" onclick="toggleMM('eye')">
-                <div style="font-weight:900;font-size:16px;color:#0369A1;">👀 1. เข้าตา (กดเพื่อ${mmOpen.eye?'ซ่อน':'เปิด'})</div>
-                ${mmOpen.eye ? `<div style="margin-top:6px;font-size:13.5px;color:#1E293B;">• ไม่ฝัง: ห้ามขยี้ ล้างน้ำสะอาด<br>• ฝังในตา: ห้ามเขี่ย ปิดตา ส่ง รพ.<br>• ของเหลว: นอนตะแคง ล้างน้ำไหลผ่าน</div>` : `<div style="margin-top:6px;font-size:13px;color:#64748B;">(คลิกเพื่อเปิดสรุป 3 กรณี...)</div>`}
-              </button>
-              <button type="button" class="mm-card" style="background:#FFFBEB;border-color:#FCD34D;" onclick="toggleMM('ear')">
-                <div style="font-weight:900;font-size:16px;color:#B45309;">👂 2. เข้าหู (กดเพื่อ${mmOpen.ear?'ซ่อน':'เปิด'})</div>
-                ${mmOpen.ear ? `<div style="margin-top:6px;font-size:13.5px;color:#1E293B;">• น้ำเข้าหู: เอียงหูขนานพื้น / ฝ่ามือกดเบาๆ<br>• วัตถุเข้าหู: ห้ามแคะ ห้ามหยอดน้ำ ส่ง รพ.<br>• แมลง: หยอดน้ำมันอุ่น เอียงคว่ำให้ไหลออก</div>` : `<div style="margin-top:6px;font-size:13px;color:#64748B;">(คลิกเพื่อเปิดสรุป 3 กรณี...)</div>`}
-              </button>
-              <button type="button" class="mm-card" style="background:#ECFDF5;border-color:#6EE7B7;" onclick="toggleMM('nose')">
-                <div style="font-weight:900;font-size:16px;color:#047857;">👃 3. เข้าจมูก (กดเพื่อ${mmOpen.nose?'ซ่อน':'เปิด'})</div>
-                ${mmOpen.nose ? `<div style="margin-top:6px;font-size:13.5px;color:#1E293B;">• ห้ามแคะ/สูดเข้าแรงๆ<br>• อ้าปากหายใจ ปิดอีกข้างสั่งเบาๆ<br>• ไม่ออกรีบนำส่งโรงพยาบาล</div>` : `<div style="margin-top:6px;font-size:13px;color:#64748B;">(คลิกเพื่อเปิดสรุป...)</div>`}
-              </button>
-              <button type="button" class="mm-card" style="background:#FDF2F8;border-color:#F9A8D4;" onclick="toggleMM('throat')">
-                <div style="font-weight:900;font-size:16px;color:#BE185D;">👄 4. เข้าคอ (กดเพื่อ${mmOpen.throat?'ซ่อน':'เปิด'})</div>
-                ${mmOpen.throat ? `<div style="margin-top:6px;font-size:13.5px;color:#1E293B;">• ก้างปลา: ห้ามกลืนข้าวปั้น ห้ามดื่มน้ำมะนาว<br>• อุดกั้นทางเดินหายใจ: ทำ Heimlich Maneuver / โทร 1669</div>` : `<div style="margin-top:6px;font-size:13px;color:#64748B;">(คลิกเพื่อเปิดสรุป...)</div>`}
-              </button>
-            </div>
-          `;
-
-        case 2: // Slide 3: Meaning
-          return `
-            <span class="slide-tag tag-blue">📖 ความหมาย</span>
-            <h1 class="slide-h1">สิ่งแปลกปลอม คืออะไร?</h1>
-            <div class="box-warn" style="font-size:16px;">
-              <strong>"สิ่งแปลกปลอม"</strong> หมายถึง <strong>สิ่งที่เข้าสู่ร่างกายแล้วทำให้เกิดความผิดปกติ</strong> เช่น ฝุ่นละออง เศษวัตถุ แมลง หรือก้างปลา
-            </div>
-            <div class="grid-2">
-              <div class="box-soft">
-                <div style="font-weight:800;margin-bottom:6px;">🔎 เข้าทางไหนได้บ้าง?</div>
-                <p style="margin:0;font-size:14px;color:#475569;">ช่องทางที่มีรูเปิดของร่างกาย ได้แก่ <strong>ตา หู จมูก และปาก/คอ</strong> ซึ่งหากปล่อยไว้จะเกิดการระคายเคือง บาดเจ็บ หรือติดเชื้อได้</p>
-              </div>
-              <div class="box-good">
-                <div style="font-weight:800;color:#065F46;margin-bottom:6px;">🛡️ หลักสำคัญ 3 ข้อ</div>
-                <p style="margin:0;font-size:14px;color:#065F46;">1. ตั้งสติ ไม่ตื่นตระหนก<br>2. ไม่แคะ ไม่ขยี้ ไม่ทำตามความเชื่อผิดๆ<br>3. รีบบอกผู้ใหญ่หรือไปโรงพยาบาลเมื่อเอาไม่ออก</p>
-              </div>
-            </div>
-          `;
-
-        case 3: // Slide 4: Eye Question
-          return `
-            <span class="slide-tag tag-blue">👀 เรื่องที่ 1 · สิ่งแปลกปลอมเข้าตา</span>
-            <h1 class="slide-h1">คำถามชวนคิดก่อนเรียน</h1>
-            <div class="q-card">
-              <div style="font-size:42px;" class="anim-float">🤔</div>
-              <div style="font-size:18px;font-weight:800;max-width:600px;">
-                "หากนักเรียนมีฝุ่นเข้าตา และเกิดอาการระคายเคืองตา นักเรียนจะมีวิธีการช่วยเหลือตนเองเบื้องต้นอย่างไร?"
-              </div>
-              <button type="button" class="reveal-btn" onclick="toggleQ('eye')">
-                ${qReveal.eye ? '🙈 ซ่อนแนวคำตอบ' : '💡 กดดูแนวคำตอบ'}
-              </button>
-              ${qReveal.eye ? `
-                <div class="answer-drawer">
-                  <strong>แนวคำตอบที่ถูกต้อง:</strong><br>
-                  • ห้ามขยี้ตา! และล้างมือให้สะอาด<br>
-                  • ลืมตาในน้ำสะอาดแล้วกะพริบตาถี่ๆ หรือเปิดน้ำสะอาดไหลผ่านจาก <strong>หัวตา ➔ หางตา</strong>
-                </div>
-              ` : ''}
-            </div>
-          `;
-
-        case 4: // Slide 5: Eye 3 Cases + Simulator
-          return `
-            <span class="slide-tag tag-blue">👀 เรื่องที่ 1 · เข้าตา (3 กรณี)</span>
-            <h1 class="slide-h1">สิ่งแปลกปลอมเข้าตา แบ่งเป็น 3 กรณี</h1>
-            <div class="grid-3">
-              <div class="box-soft" style="border-color:#7DD3FC;">
-                <div class="step-badge">1</div>
-                <strong style="display:block;margin-top:6px;">ไม่ฝังในเปลือกตา</strong>
-                <div style="font-size:13px;color:#475569;">ฝุ่นละออง เศษผง เศษดิน</div>
-              </div>
-              <div class="box-bad">
-                <div class="step-badge" style="background:#EF4444;">2</div>
-                <strong style="display:block;margin-top:6px;">ฝังในเปลือกตา/ลูกตา</strong>
-                <div style="font-size:13px;color:#9F1239;">เศษกระจก ผงเหล็ก สะเก็ดหิน</div>
-              </div>
-              <div class="box-warn">
-                <div class="step-badge" style="background:#F59E0B;">3</div>
-                <strong style="display:block;margin-top:6px;">ของเหลวกระเด็นเข้าตา</strong>
-                <div style="font-size:13px;color:#92400E;">กรด ด่าง น้ำมันทอดอาหาร</div>
-              </div>
-            </div>
-            ${svgEye(simState.eye)}
-          `;
-
-        case 5: // Slide 6: Eye Case 1 (8 Steps)
-          return `
-            <span class="slide-tag tag-blue">👀 กรณีที่ 1 · ไม่ฝังในเปลือกตา</span>
-            <h1 class="slide-h1">วิธีปฐมพยาบาล 8 ขั้นตอน (ฝุ่น/เศษผง)</h1>
-            <div class="grid-steps grid-steps-4">
-              <div class="box-soft"><span class="step-badge">1</span> <strong>ห้ามขยี้ตา</strong> และล้างมือให้สะอาด</div>
-              <div class="box-soft"><span class="step-badge">2</span> <strong>ลืมตาในน้ำสะอาด</strong> กะพริบตาถี่ๆ</div>
-              <div class="box-soft"><span class="step-badge">3</span> <strong>เปลือกตาล่าง:</strong> ดึงลง มองบน ใช้มุมผ้าสะอาดเขี่ยออก</div>
-              <div class="box-soft"><span class="step-badge">4</span> <strong>เปลือกตาบน:</strong> พับหนังตาบน มองต่ำ ใช้มุมผ้าสะอาดเขี่ยออก</div>
-              <div class="box-soft"><span class="step-badge">5</span> <strong>กะพริบตา</strong> ตรวจดูว่ายังเหลือเศษผงหรือไม่</div>
-              <div class="box-soft"><span class="step-badge">6</span> หากยังระคายเคือง <strong>กระตุ้นให้น้ำตาไหล</strong></div>
-              <div class="box-soft"><span class="step-badge">7</span> ทำความสะอาดด้วย <strong>น้ำยาล้างตา / น้ำเกลือ</strong></div>
-              <div class="box-bad"><span class="step-badge" style="background:#EF4444;">8</span> หากนำไม่ออก <strong>ปิดตาและรีบไปโรงพยาบาล</strong></div>
-            </div>
-          `;
-
-        case 6: // Slide 7: Eye Case 2 & 3
-          return `
-            <span class="slide-tag tag-red">👀 กรณีที่ 2 &amp; 3 · อันตรายมาก!</span>
-            <h1 class="slide-h1">ฝังในลูกตา และ ของเหลวกระเด็นเข้าตา</h1>
-            <div class="grid-2">
-              <div class="box-bad">
-                <h3 style="margin:0 0 8px;color:#9F1239;">📌 กรณี 2: ฝังในเปลือกตาหรือลูกตา</h3>
-                <p style="margin:0 0 8px;font-size:13px;">(เศษกระจก ผงเหล็ก สะเก็ดหิน — เสี่ยงตาบอด!)</p>
-                <ol style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px;">
-                  <li><strong>ห้ามขยี้ตา ห้ามเขี่ยออกเอง</strong> เด็ดขาด</li>
-                  <li>หลับตา หาผ้านิ่มวางทับเบาๆ (หรือครอบถ้วยกระดาษไม่กดตา)</li>
-                  <li>หาผ้าพันทับรอบศีรษะ</li>
-                  <li><strong>รีบนำตัวส่งโรงพยาบาลทันที!</strong></li>
-                </ol>
-              </div>
-              <div class="box-warn">
-                <h3 style="margin:0 0 8px;color:#92400E;">🧴 กรณี 3: ของเหลว/สารเคมีกระเด็นเข้าตา</h3>
-                <p style="margin:0 0 8px;font-size:13px;">(กรด ด่าง น้ำยาล้างห้องน้ำ น้ำมันทอดอาหาร)</p>
-                <ol style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px;">
-                  <li><strong>นอนตะแคง</strong> ให้ตาด้านที่ถูกสารอยู่ด้านล่าง</li>
-                  <li>ลืมตา เปิดน้ำสะอาดไหลผ่านต่อเนื่อง <strong>อย่างน้อย 5–15 นาที</strong></li>
-                  <li>หลับตา หาผ้านิ่มวางทับและพันรอบศีรษะ</li>
-                  <li><strong>รีบนำตัวส่งโรงพยาบาลทันที!</strong></li>
-                </ol>
-              </div>
-            </div>
-          `;
-
-        case 7: // Slide 8: Ear Question + 3 Cases + Sim
-          return `
-            <span class="slide-tag tag-amber">👂 เรื่องที่ 2 · สิ่งแปลกปลอมเข้าหู</span>
-            <h1 class="slide-h1">คำถามชวนคิด &amp; 3 กรณีที่พบบ่อย</h1>
-            <div class="q-card" style="padding:14px;">
-              <div style="font-size:16px;font-weight:800;">🤔 "หากนักเรียนน้ำเข้าหู นักเรียนจะมีวิธีการนำน้ำออกอย่างไร?"</div>
-              <button type="button" class="reveal-btn" style="padding:7px 14px;font-size:13px;" onclick="toggleQ('ear')">
-                ${qReveal.ear ? '🙈 ซ่อนแนวคำตอบ' : '💡 กดดูแนวคำตอบ'}
-              </button>
-              ${qReveal.ear ? `<div class="answer-drawer" style="font-size:13.5px;">เอียงศีรษะให้หูข้างนั้นขนานกับพื้น หรือวางหูลงบนฝ่ามือแล้วกดเบาๆ คลายออกเพื่อให้น้ำไหลออกมาค่ะ</div>` : ''}
-            </div>
-            ${svgEar(simState.ear)}
-          `;
-
-        case 8: // Slide 9: Ear Case 1 (Water in Ear)
-          return `
-            <span class="slide-tag tag-amber">👂 กรณีที่ 1 · น้ำเข้าหู</span>
-            <h1 class="slide-h1">วิธีปฐมพยาบาลเมื่อ "น้ำเข้าหู"</h1>
-            <p class="slide-lead">มักเกิดตอนอาบน้ำ สระผม ว่ายน้ำ หรือดำน้ำ ทำให้รู้สึกหูอื้อ ได้ยินเสียงน้ำเคลื่อนไหว</p>
-            <div class="grid-2">
-              <div class="box-good">
-                <div style="font-weight:800;color:#065F46;margin-bottom:6px;">✅ วิธีเอาน้ำออกจากหูอย่างปลอดภัย</div>
-                <ol style="margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px;">
-                  <li><strong>เอียงศีรษะให้หูข้างที่มีน้ำขนานกับพื้น</strong> เพื่อให้น้ำไหลออกมา</li>
-                  <li><strong>วางหูข้างที่มีน้ำลงบนฝ่ามือ</strong> กดหูเบาๆ แล้วคลายออก (แรงดูดสุญญากาศช่วยดึงน้ำออก)</li>
-                  <li>ใช้ผ้านุ่มสะอาด <strong>ซับเฉพาะใบหูด้านนอก</strong> ให้แห้ง</li>
-                </ol>
-              </div>
-              <div class="box-bad">
-                <div style="font-weight:800;color:#9F1239;margin-bottom:6px;">❌ ข้อควรระวัง!</div>
-                <ul style="margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px;">
-                  <li>ถ้าไม่เอียงหูขนานกับพื้น น้ำจะไหลลึกกว่าเดิม</li>
-                  <li><strong>ห้ามใช้ไม้พันสำลีแหย่เข้าไปในรูหู</strong> เพราะอาจดันขี้หูอุดตันหรือบาดเจ็บแก้วหู</li>
-                  <li>หากทำแล้วยังหูอื้อหรือปวดหู ควรไปพบแพทย์</li>
-                </ul>
-              </div>
-            </div>
-          `;
-
-        case 9: // Slide 10: Ear Case 2 & 3 + 4 Doctor Flags
-          return `
-            <span class="slide-tag tag-amber">👂 กรณีที่ 2 &amp; 3 · วัตถุ &amp; แมลงเข้าหู</span>
-            <h1 class="slide-h1">วัตถุเข้าหู · แมลงเข้าหู · อาการที่ต้องพบแพทย์</h1>
-            <div class="grid-2">
-              <div class="box-bad">
-                <h3 style="margin:0 0 6px;color:#9F1239;">🫘 วัตถุต่างๆ เข้าหู (ลูกปัด, ถั่ว, สำลี)</h3>
-                <ol style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px;">
-                  <li><strong>ห้ามแคะออก และห้ามหยอดน้ำ/น้ำมัน</strong> (เมล็ดพืชจะพองตัว!)</li>
-                  <li>ควบคุมสติ / ปลอบใจเด็ก</li>
-                  <li><strong>รีบนำส่งโรงพยาบาล</strong> (ฉุกเฉินทันทีหากเป็นถ่านกระดุม!)</li>
-                </ol>
-              </div>
-              <div class="box-good">
-                <h3 style="margin:0 0 6px;color:#065F46;">🐜 แมลงเข้าหู (มด, ยุง, แมลงเม่า)</h3>
-                <ol style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px;">
-                  <li>หยอดน้ำมันพืชสะอาด/เบบี้ออยล์อุ่นๆ ให้เต็มหู (เมื่อไม่มีเลือดไหล)</li>
-                  <li>เอียงหูคว่ำลงจนน้ำ/น้ำมันออกหมด</li>
-                  <li>ถ้าแมลงออกเช็ดด้านนอกให้สะอาด / <strong>ถ้าไม่ออกรีบส่ง รพ.</strong></li>
-                </ol>
-              </div>
-            </div>
-            <div class="box-warn">
-              <strong>🏥 4 กรณีต้องรีบไปพบแพทย์:</strong> (1) ปวดหูมาก &nbsp;|&nbsp; (2) เลือดไหลออกจากหู &nbsp;|&nbsp; (3) หูอื้อ &nbsp;|&nbsp; (4) แมลง/วัตถุไม่หลุดเอง
-            </div>
-          `;
-
-        case 10: // Slide 11: Nose Question + Simulator
-          return `
-            <span class="slide-tag tag-green">👃 เรื่องที่ 3 · สิ่งแปลกปลอมเข้าจมูก</span>
-            <h1 class="slide-h1">คำถามชวนคิด &amp; ภาพจำลองโพรงจมูก</h1>
-            <div class="q-card" style="padding:14px;">
-              <div style="font-size:16px;font-weight:800;">🤔 "หากนักเรียนพบเด็กทำลูกปัดเข้าจมูก นักเรียนจะมีวิธีการช่วยเหลืออย่างไร?"</div>
-              <button type="button" class="reveal-btn" style="padding:7px 14px;font-size:13px;" onclick="toggleQ('nose')">
-                ${qReveal.nose ? '🙈 ซ่อนแนวคำตอบ' : '💡 กดดูแนวคำตอบ'}
-              </button>
-              ${qReveal.nose ? `<div class="answer-drawer" style="font-size:13.5px;">ห้ามแคะและห้ามสูดเข้า! ให้อ้าปากหายใจ ปิดรูจมูกอีกข้างแล้วสั่งเบาๆ ถ้าไม่ออกรีบนำส่งโรงพยาบาลค่ะ</div>` : ''}
-            </div>
-            ${svgNose(simState.nose)}
-          `;
-
-        case 11: // Slide 12: Nose Details + 3 Steps
-          return `
-            <span class="slide-tag tag-green">👃 เรื่องที่ 3 · วิธีปฐมพยาบาลเข้าจมูก</span>
-            <h1 class="slide-h1">ลักษณะที่พบบ่อย &amp; วิธีปฐมพยาบาล 3 ขั้นตอน</h1>
-            <div class="box-warn">
-              <strong>⚠️ มักพบในเด็กมากกว่าผู้ใหญ่:</strong> ส่วนใหญ่เป็นของกลมและลื่น เช่น <strong>ลูกปัด เมล็ดถั่ว ดินน้ำมัน</strong> อย่าปล่อยให้วัตถุค้างอยู่นาน เพราะจะทำให้เกิดการอักเสบ มีน้ำมูกเหม็น หรือเลือดกำเดาไหล
-            </div>
-            <div class="grid-3">
-              <div class="box-bad">
-                <div class="step-badge" style="background:#EF4444;">1</div>
-                <strong style="display:block;margin-top:6px;">ห้ามแคะ &amp; ห้ามสูดเข้า</strong>
-                <div style="font-size:13px;color:#9F1239;">จะทำให้วัตถุเข้าไปลึกขึ้นหรือหลุดลงหลอดลม</div>
-              </div>
-              <div class="box-good">
-                <div class="step-badge" style="background:#10B981;">2</div>
-                <strong style="display:block;margin-top:6px;">ปิดจมูกอีกข้าง สั่งเบาๆ</strong>
-                <div style="font-size:13px;color:#065F46;">ให้อ้าปากหายใจแทน แล้วปิดจมูกข้างปกติสั่งน้ำมูกเบาๆ</div>
-              </div>
-              <div class="box-soft" style="border-color:#7DD3FC;">
-                <div class="step-badge">3</div>
-                <strong style="display:block;margin-top:6px;">วัตถุไม่ออก ส่ง รพ.</strong>
-                <div style="font-size:13px;color:#475569;">หากเป็น <strong>ถ่านกระดุม/แม่เหล็ก</strong> ต้องไป รพ. ด่วนที่สุด!</div>
-              </div>
-            </div>
-          `;
-
-        case 12: // Slide 13: Throat Question + Fishbone + Myths + Sim
-          return `
-            <span class="slide-tag tag-pink">👄 เรื่องที่ 4 · สิ่งแปลกปลอมเข้าคอ</span>
-            <h1 class="slide-h1">ก้างปลาติดคอ · ความเชื่อที่ผิด · ภาพจำลอง</h1>
-            <div class="grid-2">
-              <div class="box-bad">
-                <h3 style="margin:0 0 6px;color:#9F1239;">❌ ความเชื่อผิดๆ ที่ห้ามทำ! (RAMA Channel)</h3>
-                <ul style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px;">
-                  <li><strong>ห้ามกลืนข้าวปั้น กล้วย หรือมาร์ชแมลโลว์</strong> (ดันก้างปักลึกกว่าเดิม!)</li>
-                  <li><strong>ห้ามดื่มน้ำมะนาว น้ำสับปะรด หรือน้ำส้มสายชู</strong> (ไม่ละลายก้าง!)</li>
-                  <li><strong>ห้ามใช้นิ้วล้วงเขี่ย</strong> หรือเอามือนวดคอ</li>
-                </ul>
-              </div>
-              <div class="box-good">
-                <h3 style="margin:0 0 6px;color:#065F46;">✅ สิ่งที่ควรทำเมื่อก้างปลา/วัตถุติดคอ</h3>
-                <ul style="margin:0;padding-left:18px;font-size:13.5px;display:flex;flex-direction:column;gap:4px;">
-                  <li>หยุดกินอาหาร บ้วนอาหารที่เหลือทิ้ง</li>
-                  <li>ถ้ายังไอได้/พูดได้ ให้ก้มหน้าแล้ว <strong>ไอแรงๆ</strong></li>
-                  <li>ถ้าไม่ออก เจ็บคอมาก หรือเป็นวัตถุใหญ่ <strong>รีบนำส่งโรงพยาบาล</strong></li>
-                </ul>
-              </div>
-            </div>
-            ${svgThroat(simState.throat)}
-          `;
-
-        case 13: // Slide 14: Heimlich Maneuver (Infant / Adult / Self)
-          return `
-            <span class="slide-tag tag-red">🚨 ฉุกเฉิน · วิธีการช่วยเหลือแบบ Heimlich Maneuver</span>
-            <h1 class="slide-h1">เมื่อสิ่งแปลกปลอมอุดกั้นหลอดลม (หายใจไม่ออก · โทร 1669!)</h1>
-            <div class="grid-3">
-              <div class="box-warn">
-                <div style="font-size:24px;">👶</div>
-                <h3 style="margin:4px 0 6px;font-size:15px;color:#92400E;">1. ทารก (&lt; 1 ขวบ)</h3>
-                <p style="margin:0;font-size:13px;color:#78350F;">
-                  <strong>ห้ามรัดท้อง!</strong> ให้จับคว่ำหน้าบนแขนศีรษะต่ำ ใช้ส้นมือ <strong>ตบกลางหลัง 5 ครั้ง</strong> สลับหงายตัว <strong>กดกลางหน้าอก 5 ครั้ง</strong> จนกว่าของจะหลุด
-                </p>
-              </div>
-              <div class="box-good">
-                <div style="font-size:24px;">🧍‍♂️</div>
-                <h3 style="margin:4px 0 6px;font-size:15px;color:#065F46;">2. เด็กโต / ผู้ใหญ่ (5 ขั้น)</h3>
-                <ol style="margin:0;padding-left:16px;font-size:12.5px;color:#065F46;display:flex;flex-direction:column;gap:2px;">
-                  <li>ยืนด้านหลังผู้ป่วย</li>
-                  <li>สอดขา 1 ข้างระหว่างขาผู้ป่วยเพื่อประคอง</li>
-                  <li>กำมือหันหัวแม่มือเข้า <strong>วางระหว่างลิ้นปี่และสะดือ</strong></li>
-                  <li>มืออีกข้างโอบประคอง โน้มตัวเล็กน้อย</li>
-                  <li><strong>ดันเฉียงขึ้นแรงๆ 5 ครั้ง</strong> แล้วประเมินว่าหลุดหรือไม่</li>
-                </ol>
-              </div>
-              <div class="box-soft" style="border-color:#F472B6;background:#FDF2F8;">
-                <div style="font-size:24px;">🪑</div>
-                <h3 style="margin:4px 0 6px;font-size:15px;color:#9D174D;">3. กรณีอยู่คนเดียว!</h3>
-                <p style="margin:0;font-size:13px;color:#831843;">
-                  กำมือข้างหนึ่งวางระหว่างลิ้นปี่และสะดือ มืออีกข้างประกบดันแรงๆ หรือโน้มตัว <strong>กระแทกหน้าท้องกับขอบโต๊ะหรือพนักพิงเก้าอี้</strong> ที่มั่นคง! (หากหมดสติ ให้ทำ CPR และรีบส่ง รพ.)
-                </p>
-              </div>
-            </div>
-          `;
-
-        case 14: // Slide 15: Quiz
-          if (quizDone) {
-            const msg = quizScore >= 5 ? '🏆 ยอดเยี่ยมระดับฮีโร่!' : quizScore >= 3 ? '👏 เก่งมากเลย!' : '💪 ลองทบทวนอีกครั้งนะ!';
-            return `
-              <div style="text-align:center;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:12px;">
-                <div class="anim-float" style="font-size:56px;">🎓</div>
-                <h1 class="slide-h1">${msg}</h1>
-                <div style="font-size:20px;font-weight:900;color:#D97706;">คะแนนรวม: ${quizScore} / ${QUIZ_DATA.length} ข้อ</div>
-                <p class="slide-lead" style="max-width:480px;">เก่งมากค่ะนักเรียน! อย่าลืมกฎเหล็ก: ไม่ขยี้ตา ไม่แคะหู-จมูก ไม่กลืนข้าวปั้น และรีบบอกผู้ใหญ่ทันทีนะคะ</p>
-                <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px;">
-                  <button type="button" class="reveal-btn" onclick="restartQuiz()">🔄 เล่นเกมใหม่อีกครั้ง</button>
-                  <button type="button" class="tool-btn" onclick="goSlide(0)">🏠 กลับหน้าปก</button>
-                </div>
-              </div>
-            `;
-          }
-          const q = QUIZ_DATA[quizIdx];
-          const opts = q.options.map((opt, i) => {
-            let cls = '';
-            let badge = ['ก.', 'ข.', 'ค.'][i];
-            if (quizAnswered) {
-              if (i === q.correct) { cls = 'correct'; badge = '✅'; }
-              else if (i === quizSelected) { cls = 'wrong'; badge = '❌'; }
-              else { cls = 'dim'; }
-            }
-            return `
-              <button type="button" class="quiz-opt ${cls}" ${quizAnswered?'disabled':''} onclick="answerQuiz(${i})">
-                <span class="opt-badge">${badge}</span><span>${opt}</span>
-              </button>
-            `;
-          }).join('');
-          return `
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-              <span class="slide-tag tag-purple">🎮 เกมทบทวน · ${q.organ} (ข้อ ${quizIdx+1}/${QUIZ_DATA.length})</span>
-              <span style="font-size:13px;font-weight:800;color:#D97706;">คะแนนสะสม: ${quizScore} ⭐</span>
-            </div>
-            <h2 style="margin:0;font-size:18px;font-weight:900;">${q.q}</h2>
-            <div style="display:flex;flex-direction:column;gap:10px;">${opts}</div>
-            ${quizAnswered ? `
-              <div class="${quizSelected===q.correct?'box-good':'box-warn'}" style="animation:popIn 0.2s ease-out;">
-                <div style="font-weight:900;margin-bottom:4px;">${quizSelected===q.correct?'🎉 ถูกต้องแล้วเก่งมาก!':'💡 มาดูคำตอบที่ถูกต้องกัน:'}</div>
-                <div style="font-size:13.5px;margin-bottom:10px;">${q.explain}</div>
-                <div style="text-align:right;">
-                  <button type="button" class="reveal-btn" onclick="nextQuiz()">${quizIdx+1<QUIZ_DATA.length?'ข้อต่อไป ➔':'ดูผลคะแนน 🏆'}</button>
-                </div>
-              </div>
-            ` : ''}
-          `;
+          </div>
+        `;
       }
-      return '';
+      const q = QUIZ_DATA[quizIdx];
+      const opts = q.options.map((opt, i) => {
+        let cls = '';
+        let badge = ['ก.', 'ข.', 'ค.'][i];
+        if (quizAnswered) {
+          if (i === q.correct) { cls = 'correct'; badge = '✅'; }
+          else if (i === quizSelected) { cls = 'wrong'; badge = '❌'; }
+          else cls = 'dim';
+        }
+        return `
+          <button type="button" class="quiz-opt ${cls}" ${quizAnswered?'disabled':''} onclick="answerQuiz(${i})">
+            <span class="opt-badge">${badge}</span><span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="interactive-slide">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span class="slide-tag tag-purple">🎮 เกมทบทวน · ${q.organ} (ข้อ ${quizIdx+1}/${QUIZ_DATA.length})</span>
+            <span style="font-size:13px;font-weight:800;color:#D97706;">คะแนนสะสม: ${quizScore} ⭐</span>
+          </div>
+          <h2 style="margin:0;font-size:18px;font-weight:900;">${q.q}</h2>
+          <div style="display:flex;flex-direction:column;gap:10px;">${opts}</div>
+          ${quizAnswered ? `
+            <div class="${quizSelected===q.correct?'box-good':'box-warn'}">
+              <div style="font-weight:900;margin-bottom:4px;">${quizSelected===q.correct?'🎉 ถูกต้องแล้วเก่งมาก!':'💡 มาดูคำตอบที่ถูกต้องกัน:'}</div>
+              <div style="font-size:13.5px;margin-bottom:10px;">${q.explain}</div>
+              <div style="text-align:right;">
+                <button type="button" class="reveal-btn" onclick="nextQuiz()">${quizIdx+1<QUIZ_DATA.length?'ข้อต่อไป ➔':'ดูผลคะแนน 🏆'}</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
     }
 
     function answerQuiz(i) {
@@ -1351,43 +967,86 @@
       renderSlide();
     }
 
-    function goSlide(n) {
-      if (n < 0 || n >= TOTAL_SLIDES) return;
-      currentSlide = n;
-      playTone('pop');
-      renderSlide();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function nextSlide() { if (currentSlide < TOTAL_SLIDES - 1) goSlide(currentSlide + 1); }
-    function prevSlide() { if (currentSlide > 0) goSlide(currentSlide - 1); }
-
-    function updateChapterHighlight() {
-      let activeChap = 0;
-      if (currentSlide >= 3 && currentSlide <= 6) activeChap = 3;
-      else if (currentSlide >= 7 && currentSlide <= 9) activeChap = 7;
-      else if (currentSlide >= 10 && currentSlide <= 11) activeChap = 10;
-      else if (currentSlide >= 12 && currentSlide <= 13) activeChap = 12;
-      else if (currentSlide === 14) activeChap = 14;
-
-      document.querySelectorAll('.chap-pill').forEach(p => {
-        const c = Number(p.getAttribute('data-chap'));
-        p.className = c === activeChap ? 'chap-pill active' : 'chap-pill';
+    function preloadNext() {
+      [currentIdx + 1, currentIdx + 2].forEach(i => {
+        if (i < DECK.length && DECK[i].type === 'pdf') {
+          const img = new Image();
+          img.src = DECK[i].src;
+        }
       });
     }
 
-    function renderSlide() {
-      document.getElementById('slide-counter').textContent = `สไลด์ ${currentSlide + 1} / ${TOTAL_SLIDES}`;
-      document.getElementById('progress-fill').style.width = `${((currentSlide + 1) / TOTAL_SLIDES) * 100}%`;
-      document.getElementById('btn-prev').disabled = currentSlide === 0;
-      document.getElementById('btn-next').disabled = currentSlide === TOTAL_SLIDES - 1;
-      document.getElementById('btn-next').textContent = currentSlide === TOTAL_SLIDES - 1 ? 'จบการสอน 🎉' : 'ถัดไป ▶';
-      updateChapterHighlight();
-      document.getElementById('slide-stage').innerHTML = getSlideHTML(currentSlide);
+    function updateChapterHighlight() {
+      let target = 0;
+      if (currentIdx >= 3 && currentIdx <= 13) target = 3;
+      else if (currentIdx >= 14 && currentIdx <= 27) target = 14;
+      else if (currentIdx >= 28 && currentIdx <= 32) target = 28;
+      else if (currentIdx >= 33 && currentIdx <= 38) target = 33;
+      else if (currentIdx >= 39 && currentIdx <= 51) target = 39;
+      else if (currentIdx === 52) target = 52;
+
+      document.querySelectorAll('.chap-pill').forEach(p => {
+        p.className = Number(p.getAttribute('data-idx')) === target ? 'chap-pill active' : 'chap-pill';
+      });
     }
 
-    // Keyboard & Touch Swipe Support
+    function goSlide(idx) {
+      if (idx < 0 || idx >= DECK.length) return;
+      currentIdx = idx;
+      playTone('pop');
+      renderSlide();
+      preloadNext();
+    }
+
+    function nextSlide() { if (currentIdx < DECK.length - 1) goSlide(currentIdx + 1); }
+    function prevSlide() { if (currentIdx > 0) goSlide(currentIdx - 1); }
+
+    function renderSlide() {
+      const item = DECK[currentIdx];
+      document.getElementById('slide-counter').textContent = `หน้า ${currentIdx + 1} / ${DECK.length}`;
+      document.getElementById('progress-fill').style.width = `${((currentIdx + 1) / DECK.length) * 100}%`;
+      document.getElementById('btn-prev').disabled = currentIdx === 0;
+      document.getElementById('btn-next').disabled = currentIdx === DECK.length - 1;
+      document.getElementById('btn-next').textContent = currentIdx === DECK.length - 1 ? 'จบการสอน 🎉' : 'ถัดไป ▶';
+
+      const quickBtn = document.getElementById('quick-anim-btn');
+      if (item.type === 'pdf' && item.organ) {
+        const names = { eye: 'เปิดอนิเมชั่น: ตา', ear: 'เปิดอนิเมชั่น: หู', nose: 'เปิดอนิเมชั่น: จมูก', throat: 'เปิดอนิเมชั่น: คอ' };
+        document.getElementById('quick-anim-label').textContent = names[item.organ];
+        quickBtn.style.display = 'inline-flex';
+      } else {
+        quickBtn.style.display = 'none';
+      }
+
+      updateChapterHighlight();
+      const stage = document.getElementById('slide-stage');
+
+      if (item.type === 'pdf') {
+        stage.innerHTML = `
+          <div class="canva-slide-wrap">
+            <img src="${item.src}" alt="${item.label} (สไลด์หน้า ${item.pdfPage})" class="canva-slide-img" />
+          </div>
+          <div class="slide-caption-bar">
+            <span><strong>📄 ${item.label}</strong> (สไลด์ต้นฉบับหน้า ${item.pdfPage} / 48)</span>
+            <span>กด <strong>ถัดไป ▶</strong> เพื่อไปต่อ หรือกด <strong>🎬 เปิดอนิเมชั่น</strong> ด้านบนได้ตลอด</span>
+          </div>
+        `;
+      } else if (item.type === 'anim') {
+        const tagClasses = { eye: 'tag-blue', ear: 'tag-amber', nose: 'tag-green', throat: 'tag-pink' };
+        stage.innerHTML = `
+          <div class="interactive-slide">
+            <span class="slide-tag ${tagClasses[item.organ]}">${item.label}</span>
+            <h1 class="slide-h1">ลองกดปุ่มเพื่อดูภาพอนิเมชั่นจำลองกันเลย!</h1>
+            ${renderSim(item.organ)}
+          </div>
+        `;
+      } else if (item.type === 'quiz') {
+        stage.innerHTML = renderQuizHTML();
+      }
+    }
+
     document.addEventListener('keydown', (e) => {
+      if (modalOrgan && e.key === 'Escape') { closeModal(); return; }
       if (e.key === 'ArrowRight') nextSlide();
       else if (e.key === 'ArrowLeft') prevSlide();
     });
@@ -1396,7 +1055,6 @@
     document.getElementById('slide-stage').addEventListener('touchstart', (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
-
     document.getElementById('slide-stage').addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].screenX - touchStartX;
       if (dx < -60) nextSlide();
@@ -1404,6 +1062,7 @@
     }, { passive: true });
 
     renderSlide();
+    preloadNext();
   </script>
 </body>
 </html>
