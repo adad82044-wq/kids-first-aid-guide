@@ -387,6 +387,113 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
 
+    /* True Edge-to-Edge Fullscreen Mode */
+    .fs-floating-bar {
+      display: none;
+    }
+
+    body.is-fs {
+      background: #0B1120;
+      overflow: hidden;
+    }
+
+    body.is-fs .topbar,
+    body.is-fs .progress-track,
+    body.is-fs .chapter-strip,
+    body.is-fs .nav-footer,
+    body.is-fs .slide-caption-bar {
+      display: none !important;
+    }
+
+    body.is-fs .app-shell {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      padding: 0;
+      margin: 0;
+      gap: 0;
+    }
+
+    body.is-fs .slide-stage {
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      border-radius: 0;
+      background: #0B1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    body.is-fs .canva-slide-wrap {
+      width: 100vw;
+      height: 100vh;
+      background: #0B1120;
+    }
+
+    body.is-fs .canva-slide-img {
+      width: 100vw;
+      height: 100vh;
+      max-height: 100vh;
+      object-fit: contain;
+    }
+
+    body.is-fs .interactive-slide {
+      width: min(980px, 94vw);
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 24px 28px 68px;
+      margin: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    body.is-fs .sim-svg {
+      max-width: 560px;
+    }
+
+    body.is-fs .fs-floating-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .fs-bar-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .fs-bar-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.26); }
+    .fs-bar-btn:disabled { opacity: 0.35; cursor: default; }
+    .fs-bar-btn.fs-accent { background: linear-gradient(90deg, #0EA5E9, #6366F1); }
+    .fs-bar-btn.fs-exit { background: rgba(239, 68, 68, 0.85); }
+    .fs-bar-count {
+      color: #E2E8F0;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
     /* Animations */
     @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
     @keyframes floaty { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
@@ -453,6 +560,15 @@
       <div class="nav-hint">💡 กดลูกศร <strong>← / →</strong> บนคีย์บอร์ด หรือปัดซ้าย-ขวาบนมือถือ/แท็บเล็ตเพื่อเปลี่ยนหน้า</div>
       <button type="button" id="btn-next" class="nav-btn nav-btn-next" onclick="nextSlide()">ถัดไป ▶</button>
     </footer>
+  </div>
+
+  <!-- Floating Controls visible ONLY in Fullscreen -->
+  <div class="fs-floating-bar" id="fs-floating-bar">
+    <button type="button" id="fs-prev" class="fs-bar-btn" onclick="prevSlide()">◀ ก่อนหน้า</button>
+    <span id="fs-counter" class="fs-bar-count">1 / 53</span>
+    <button type="button" id="fs-anim" class="fs-bar-btn fs-accent" onclick="openQuickAnim()" style="display:none;">🎬 อนิเมชั่น</button>
+    <button type="button" id="fs-next" class="fs-bar-btn" onclick="nextSlide()">ถัดไป ▶</button>
+    <button type="button" class="fs-bar-btn fs-exit" onclick="toggleFullscreen()">✕ ออกเต็มจอ</button>
   </div>
 
   <div id="modal-root"></div>
@@ -615,13 +731,38 @@
       if (soundEnabled) playTone('pop');
     }
 
+    let pseudoFS = false;
+
+    function syncFullscreenClass() {
+      const active = Boolean(document.fullscreenElement) || pseudoFS;
+      document.body.classList.toggle('is-fs', active);
+    }
+
     function toggleFullscreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      } else {
+      if (document.fullscreenElement) {
+        pseudoFS = false;
         document.exitFullscreen?.().catch(() => {});
+        syncFullscreenClass();
+      } else if (pseudoFS) {
+        pseudoFS = false;
+        syncFullscreenClass();
+      } else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().then(() => {
+          syncFullscreenClass();
+        }).catch(() => {
+          pseudoFS = true;
+          syncFullscreenClass();
+        });
+      } else {
+        pseudoFS = true;
+        syncFullscreenClass();
       }
     }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) pseudoFS = false;
+      syncFullscreenClass();
+    });
 
     // SVG Simulators
     function svgEye(state) {
@@ -1010,13 +1151,23 @@
       document.getElementById('btn-next').textContent = currentIdx === DECK.length - 1 ? 'จบการสอน 🎉' : 'ถัดไป ▶';
 
       const quickBtn = document.getElementById('quick-anim-btn');
+      const fsAnimBtn = document.getElementById('fs-anim');
       if (item.type === 'pdf' && item.organ) {
         const names = { eye: 'เปิดอนิเมชั่น: ตา', ear: 'เปิดอนิเมชั่น: หู', nose: 'เปิดอนิเมชั่น: จมูก', throat: 'เปิดอนิเมชั่น: คอ' };
         document.getElementById('quick-anim-label').textContent = names[item.organ];
         quickBtn.style.display = 'inline-flex';
+        if (fsAnimBtn) fsAnimBtn.style.display = 'inline-flex';
       } else {
         quickBtn.style.display = 'none';
+        if (fsAnimBtn) fsAnimBtn.style.display = 'none';
       }
+
+      const fsCounter = document.getElementById('fs-counter');
+      const fsPrev = document.getElementById('fs-prev');
+      const fsNext = document.getElementById('fs-next');
+      if (fsCounter) fsCounter.textContent = `${currentIdx + 1} / ${DECK.length}`;
+      if (fsPrev) fsPrev.disabled = currentIdx === 0;
+      if (fsNext) fsNext.disabled = currentIdx === DECK.length - 1;
 
       updateChapterHighlight();
       const stage = document.getElementById('slide-stage');
